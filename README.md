@@ -41,4 +41,19 @@ systemctl enable --now collage-import.timer     # mise à jour chaque nuit à 4h
 
 Autres départements : `DEPARTEMENTS=92,93 python3 scripts/import.py`.
 
+## Retours de terrain
+
+Chaque fiche propose **« Il est bien là »** (le panneau passe en vert, date de vérification
+= aujourd'hui) et **« Il n'est plus là »** (demande de suppression : le panneau est grisé, puis
+retiré après modération). L'API (`api/server.py`, Python stdlib + SQLite dans `state/`)
+compte une action par personne, par panneau et par 12 h. Seul un hachage salé de l'IP est
+conservé, et il est effacé au bout de 30 jours.
+
+```sh
+python3 scripts/moderation.py                    # demandes en attente
+python3 scripts/moderation.py approuver <id>     # retire le panneau de la carte
+python3 scripts/moderation.py rejeter <id>       # le garde
+python3 scripts/moderation.py restaurer <id>     # annule une suppression
+```
+
 Données : © contributeurs OpenStreetMap (ODbL), Seine Ouest (open data).
