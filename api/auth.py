@@ -116,9 +116,9 @@ def current_user(cookie_raw: str | None):
     if not tok:
         return None
     with connect() as c:
-        return c.execute("""SELECT u.id, u.email, u.created, u.verified FROM sessions s
+        return c.execute("""SELECT u.id, u.email, u.created, u.verified, u.role FROM sessions s
                             JOIN users u ON u.id = s.user_id
-                            WHERE s.token_hash=? AND s.expires>?""",
+                            WHERE s.token_hash=? AND s.expires>? AND u.bloque IS NULL""",
                          (sha(tok), iso(now()))).fetchone()
 
 
@@ -231,12 +231,14 @@ def connexion(body: dict, ip_h: str):
         if too_many(c, f"login-ip:{ip_h}", 20, 15) or too_many(c, f"login:{sha(email)}", 8, 15):
             erreur = Err(429, "Trop de tentatives, réessayez dans 15 minutes.")
         else:
-            u = c.execute("SELECT id, pw_hash, verified FROM users WHERE email=?", (email,)).fetchone()
+            u = c.execute("SELECT id, pw_hash, verified, bloque FROM users WHERE email=?", (email,)).fetchone()
             ok = check_pw(pw, u["pw_hash"]) if u else (dummy_check(pw) or False)
             if not ok:
                 hit(c, f"login-ip:{ip_h}")
                 hit(c, f"login:{sha(email)}")
                 erreur = Err(401, "Adresse ou mot de passe incorrect.")
+            elif u["bloque"]:
+                erreur = Err(403, "Ce compte a été suspendu par un administrateur.", "bloque")
             elif not u["verified"]:
                 mail_verify(c, u["id"], email)
                 erreur = Err(403, "Adresse pas encore confirmée : un nouveau lien vient de vous être envoyé.",
@@ -275,7 +277,9 @@ def reinitialiser(body: dict, ip_h: str):
         hit(c, f"reset-try:{ip_h}")
         t = c.execute("""SELECT * FROM tokens WHERE token_hash=? AND kind='reset'
                          AND used IS NULL AND expires>?""", (sha(tok), iso(now()))).fetchone()
-        if t is not None:
+        bloque = t is not None and c.execute("SELECT bloque FROM users WHERE id=?",
+                                             (t["user_id"],)).fetchone()["bloque"]
+        if t is not None and not bloque:
             uid = t["user_id"]
             c.execute("UPDATE tokens SET used=? WHERE user_id=? AND used IS NULL", (iso(now()), uid))
             c.execute("UPDATE users SET pw_hash=?, verified=COALESCE(verified, ?) WHERE id=?",
@@ -284,6 +288,8 @@ def reinitialiser(body: dict, ip_h: str):
             email = c.execute("SELECT email FROM users WHERE id=?", (uid,)).fetchone()["email"]
             return 200, {"ok": True, "email": email}, [open_session(c, uid)]
     # Hors du « with » : le compteur de tentatives est bien enregistré.
+    if bloque:
+        raise Err(403, "Ce compte a été suspendu par un administrateur.", "bloque")
     raise Err(400, "Lien invalide ou expiré : refaites une demande.", "lien")
 
 
@@ -304,6 +310,9 @@ def supprimer(user, body: dict):
         u = c.execute("SELECT pw_hash FROM users WHERE id=?", (user["id"],)).fetchone()
         if not check_pw(str(body.get("password") or ""), u["pw_hash"]):
             raise Err(401, "Mot de passe incorrect.")
+        if user["role"] == "admin" and c.execute(
+                "SELECT COUNT(*) FROM users WHERE role='admin' AND bloque IS NULL").fetchone()[0] <= 1:
+            raise Err(409, "Vous êtes le dernier administrateur : nommez-en un autre avant de supprimer votre compte.")
         # Les retours de terrain restent (anonymisés : user_id → NULL par la clé étrangère).
         c.execute("DELETE FROM users WHERE id=?", (user["id"],))
     return 200, {"ok": True}, [cookie_header(None)]
@@ -316,6 +325,6 @@ def moi(user):
         n = c.execute("SELECT kind, COUNT(*) n FROM events WHERE user_id=? GROUP BY kind",
                       (user["id"],)).fetchall()
     stats = {r["kind"]: r["n"] for r in n}
-    return 200, {"email": user["email"], "depuis": user["created"],
+    return 200, {"email": user["email"], "depuis": user["created"], "role": user["role"],
                  "confirmations": stats.get("confirm", 0),
                  "signalements": stats.get("delete_request", 0)}, []

@@ -35,6 +35,10 @@
 
   function fillCompte() {
     $("#moi-email").textContent = me.email;
+    const lib = { moderateur: "Modérateur : vous pouvez traiter les signalements depuis la fiche des panneaux.",
+                  admin: "Administrateur." }[me.role];
+    $("#moi-role").hidden = !lib; $("#moi-role").textContent = lib || "";
+    $("#lien-admin").hidden = me.role !== "admin";
     const d = new Date(me.depuis).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
     $("#moi-stats").textContent =
       `Inscrit le ${d} · ${me.confirmations} confirmation(s) · ${me.signalements} signalement(s)`;

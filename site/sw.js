@@ -8,7 +8,7 @@
  *
  * Changer VERSION à chaque modification de la coquille.
  */
-const VERSION = "2026-12-23-2";
+const VERSION = "2026-12-23-3";
 const SHELL = `collage-shell-${VERSION}`;
 const DATA = "collage-data";
 const TILES = "collage-tiles";
@@ -90,6 +90,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin === location.origin) {
     if (url.pathname === "/api/etat") return e.respondWith(networkFirst(req, DATA));
     if (url.pathname.startsWith("/api/")) return;                       // comptes : jamais en cache
+    if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return;   // administration : jamais en cache
     if (url.pathname.startsWith("/data/")) return e.respondWith(networkFirst(req, DATA, 6000));
     if (req.mode === "navigate")
       return e.respondWith(networkFirst(req, SHELL, 4000, url.pathname === "/" ? "./" : url.pathname.slice(1))

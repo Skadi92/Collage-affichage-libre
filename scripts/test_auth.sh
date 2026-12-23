@@ -36,6 +36,9 @@ echo "18 ancien mdp → 401 : $(st "${J[@]}" -X POST -d "{\"email\":\"$EMAIL\",\
 echo "19 nouveau mdp → 200 : $(st -c $JAR "${J[@]}" -X POST -d "{\"email\":\"$EMAIL\",\"password\":\"nouveau mot de passe\"}" $U/api/auth/connexion)"
 for i in $(seq 1 9); do st "${J[@]}" -X POST -d "{\"email\":\"$EMAIL\",\"password\":\"faux mot de passe $i\"}" $U/api/auth/connexion >/dev/null; done
 echo "20 après 9 échecs → 429 : $(st "${J[@]}" -X POST -d "{\"email\":\"$EMAIL\",\"password\":\"nouveau mot de passe\"}" $U/api/auth/connexion)"
+# retire les retours du compte de test (sinon ils resteraient sur la carte, anonymisés)
+docker compose exec -T api python -c "from db import connect
+with connect() as c: c.execute(\"DELETE FROM events WHERE user_id=(SELECT id FROM users WHERE email='$EMAIL')\")"
 echo "21 suppression du compte : $(curl "${R[@]}" -b $JAR "${J[@]}" -X POST -d '{"password":"nouveau mot de passe"}' $U/api/auth/supprimer)"
 echo "22 session après suppression → 401 : $(st -b $JAR $U/api/auth/moi)"
 echo "23 jetons dans le journal d'accès : $(docker compose logs api 2>&1 | grep -E 'GET /api/auth/verifier' | grep -c 'token=\*\*\*') masqué(s)"

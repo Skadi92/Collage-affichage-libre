@@ -18,9 +18,15 @@ NAME = os.environ.get("SMTP_FROM_NAME", "Affichage libre 92")
 configured = bool(HOST and FROM)
 
 
+TEST_DOMAINS = ("example.org", "example.com", "example.net")   # réservés (RFC 2606) : jamais délivrables
+
+
 def _send(to: str, subject: str, text: str):
-    if not configured:
-        print(f"[mail NON ENVOYÉ — SMTP non configuré] à {to} — {subject}\n{text}\n", flush=True)
+    domaine = to.rsplit("@", 1)[-1].lower()
+    if not configured or domaine in TEST_DOMAINS or domaine.endswith((".test", ".invalid")):
+        # Comptes de test (scripts/test_*.sh) : rien n'est envoyé, le mail va dans le journal.
+        raison = "SMTP non configuré" if not configured else "adresse de test"
+        print(f"[mail NON ENVOYÉ — {raison}] à {to} — {subject}\n{text}\n", flush=True)
         return
     msg = EmailMessage()
     msg["From"] = f"{NAME} <{FROM}>"

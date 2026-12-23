@@ -81,7 +81,9 @@
     <h2>Mon compte</h2>
     <p>Connecté avec <b id="moi-email"></b></p>
     <p class="muted" id="moi-stats"></p>
-    <p><a class="btn primary" href="./" id="continuer">Aller à la carte</a></p>
+    <p id="moi-role" class="muted" hidden></p>
+    <p><a class="btn primary" href="./" id="continuer">Aller à la carte</a>
+      <a class="btn" href="admin/" id="lien-admin" hidden>⚙ Administration</a></p>
     <button type="button" id="deconnexion">Se déconnecter</button>
 
     <details>
@@ -110,7 +112,7 @@
       <li><b>Ce qui est conservé</b> : votre adresse mail, une empreinte chiffrée (scrypt) de votre
       mot de passe, et la liste de vos confirmations et signalements de panneaux.</li>
       <li><b>Pourquoi</b> : éviter les abus (faux signalements) et vous permettre de retrouver votre compte.</li>
-      <li><b>Qui le voit</b> : personne d'autre que l'administrateur du site. Les autres
+      <li><b>Qui le voit</b> : seulement les administrateurs du site (les modérateurs voient les signalements, pas leurs auteurs). Les autres
       utilisateurs ne voient que des totaux (« confirmé le… »), jamais qui a confirmé.</li>
       <li>Une empreinte de votre adresse IP est gardée 30 jours au plus, contre les abus.</li>
       <li>Aucun cookie publicitaire ni outil de mesure d'audience. Un seul cookie : la session.</li>

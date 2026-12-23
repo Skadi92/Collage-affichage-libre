@@ -17,7 +17,15 @@ Terrain (connecté)
   POST /api/panneaux/<id>/confirmer           « le panneau est bien là »
   POST /api/panneaux/<id>/signaler-absent     {raison, commentaire}
 
-Les demandes de suppression sont modérées avec scripts/moderation.py.
+Administration (voir admin.py)
+  GET  /api/auth/gate?role=admin|moderateur   pour nginx auth_request (204 / 401 / 403)
+  GET  /api/admin/utilisateurs                (admin)
+  POST /api/admin/utilisateurs/<id>/<role|bloquer|debloquer|supprimer|lien-reset>   (admin)
+  GET  /api/admin/journal                     (admin)
+  GET  /api/moderation/signalements?statut=open|approved   (modérateur, admin)
+  POST /api/moderation/panneaux/<id>/<approuver|rejeter|restaurer>   (modérateur, admin)
+
+Les demandes de suppression peuvent aussi être modérées avec scripts/moderation.py.
 """
 from __future__ import annotations
 
@@ -30,6 +38,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
+import admin
 import auth
 import mailer
 from auth import Err
@@ -47,12 +56,18 @@ MAX_BODY = 4096
 
 # ------------------------------------------------------------------ référentiel des panneaux
 _ids: dict[str, str] = {}      # identifiant (ou alias absorbé par une fusion) → identifiant actuel
+_features: dict[str, dict] = {}
 _ids_mtime = 0.0
 _ids_lock = threading.Lock()
 
 
+def features() -> dict[str, dict]:
+    known_ids()
+    return _features
+
+
 def known_ids() -> dict[str, str]:
-    global _ids, _ids_mtime
+    global _ids, _ids_mtime, _features
     try:
         m = DATA.stat().st_mtime
     except FileNotFoundError:
@@ -60,12 +75,13 @@ def known_ids() -> dict[str, str]:
     if m != _ids_mtime:
         with _ids_lock:
             if m != _ids_mtime:
-                ids = {}
+                ids, feats = {}, {}
                 for f in json.loads(DATA.read_text())["features"]:
+                    feats[f["id"]] = f
                     for a in f["properties"].get("alias") or []:
                         ids[a] = f["id"]
                     ids[f["id"]] = f["id"]
-                _ids, _ids_mtime = ids, m
+                _ids, _features, _ids_mtime = ids, feats, m
     return _ids
 
 
@@ -153,6 +169,8 @@ def record(user, panneau: str, kind: str, ip_h: str, raison=None, commentaire=No
 
 # ------------------------------------------------------------------ HTTP
 PANNEAU = re.compile(r"^/api/panneaux/([A-Za-z0-9%._-]{3,120})/(confirmer|signaler-absent)$")
+COMPTE = re.compile(r"^/api/admin/utilisateurs/(\d{1,9})/(role|bloquer|debloquer|supprimer|lien-reset)$")
+DECISION = re.compile(r"^/api/moderation/panneaux/([A-Za-z0-9%._-]{3,120})/(approuver|rejeter|restaurer)$")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -208,6 +226,18 @@ class Handler(BaseHTTPRequestHandler):
                 tok = parse_qs(u.query).get("token", [""])[0]
                 to, h = auth.verifier(tok)
                 return self.redirect(to, h)
+            if u.path == "/api/auth/gate":           # appelé par nginx (auth_request), pas par le navigateur
+                role = parse_qs(u.query).get("role", [""])[0]
+                return self.reply(admin.gate(auth.current_user(self.headers.get("Cookie")), role), b"")
+            if u.path.startswith(("/api/admin/", "/api/moderation/")):
+                user = auth.current_user(self.headers.get("Cookie"))
+                q = parse_qs(u.query)
+                if u.path == "/api/admin/utilisateurs":
+                    return self.reply(*admin.utilisateurs(user))
+                if u.path == "/api/admin/journal":
+                    return self.reply(*admin.journal(user))
+                if u.path == "/api/moderation/signalements":
+                    return self.reply(*admin.signalements(user, features(), q.get("statut", ["open"])[0]))
             if u.path == "/api/health":
                 return self.reply(200, {"ok": True, "panneaux": len(set(known_ids().values())), "smtp": mailer.configured})
         except Err as e:
@@ -258,6 +288,16 @@ class Handler(BaseHTTPRequestHandler):
                 if not user:
                     raise Err(401, "Connexion requise.", "connexion")
                 return self.reply(*auth.supprimer(user, body))
+
+            m = COMPTE.match(path)
+            if m:
+                return self.reply(*admin.action_compte(user, int(m.group(1)), m.group(2), body))
+            m = DECISION.match(path)
+            if m:
+                res = admin.decider(user, unquote(m.group(1)), m.group(2))
+                with _cache_lock:
+                    _cache["t"] = 0
+                return self.reply(*res)
 
             m = PANNEAU.match(path)
             if not m:

@@ -53,7 +53,18 @@ CREATE TABLE IF NOT EXISTS events (
   resolved    TEXT
 );
 CREATE INDEX IF NOT EXISTS events_panneau ON events (panneau, kind, created);
+
+CREATE TABLE IF NOT EXISTS admin_log (     -- journal des actions d'administration / modération
+  id       INTEGER PRIMARY KEY,
+  created  TEXT NOT NULL,
+  actor    TEXT NOT NULL,                  -- e-mail de l'auteur (« console » pour la ligne de commande)
+  action   TEXT NOT NULL,
+  cible    TEXT,                           -- e-mail du compte ou identifiant du panneau
+  detail   TEXT
+);
 """
+
+ROLES = ("membre", "moderateur", "admin")
 
 
 def now() -> datetime:
@@ -96,6 +107,17 @@ def init():
         if "user_id" not in cols:   # migration : les retours sont rattachés à un compte
             c.execute("ALTER TABLE events ADD COLUMN user_id INTEGER REFERENCES users(id) ON DELETE SET NULL")
         c.execute("CREATE INDEX IF NOT EXISTS events_user ON events (user_id, created)")
+        ucols = {r["name"] for r in c.execute("PRAGMA table_info(users)")}
+        if "role" not in ucols:     # migration : rôles et suspension des comptes
+            c.execute("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'membre'")
+        if "bloque" not in ucols:
+            c.execute("ALTER TABLE users ADD COLUMN bloque TEXT")          # date de suspension
+            c.execute("ALTER TABLE users ADD COLUMN bloque_motif TEXT")
+
+
+def log(c, actor: str, action: str, cible: str | None = None, detail: str | None = None):
+    c.execute("INSERT INTO admin_log (created, actor, action, cible, detail) VALUES (?,?,?,?,?)",
+              (iso(now()), actor, action, cible, detail))
 
 
 _salt = None

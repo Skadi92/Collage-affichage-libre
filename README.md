@@ -23,6 +23,26 @@ Les points OSM à moins de 50 m d'un point open data sont fusionnés.
 Pour corriger la carte, on corrige **OpenStreetMap** (par ex. avec
 [MapComplete](https://mapcomplete.org/advertising.html)) : l'import nocturne reprend les changements.
 
+## Rôles et administration
+
+| Rôle | Droits |
+|---|---|
+| `membre` | confirme / signale les panneaux (par défaut à l'inscription) |
+| `moderateur` | + garde ou retire les panneaux signalés, depuis leur fiche sur la carte |
+| `admin` | + panneau **/admin/** : comptes, rôles, suspension, suppression, liens de nouveau mot de passe, signalements, journal |
+
+`/admin/` n'est servi qu'aux admins : nginx demande à l'API (`auth_request` → `/api/auth/gate`),
+404 pour les autres comptes, page de connexion pour les visiteurs. Chaque appel de l'API refait la
+vérification. Un admin ne peut pas modifier son propre compte depuis le panneau (il reste toujours
+un admin). Toutes les actions vont dans le journal (`admin_log`). Secours en ligne de commande :
+
+```sh
+python3 scripts/moderation.py role <email> admin
+```
+
+Tests : `sh scripts/test_admin.sh` (47 vérifications, comptes `zz-test-*@example.org` créés puis
+effacés avec leurs retours). Les mails vers example.org/.test ne partent jamais (journal du conteneur).
+
 ## Application (PWA)
 
 Le site s'installe comme une application : sur iPhone, Safari → Partager → « Sur l'écran

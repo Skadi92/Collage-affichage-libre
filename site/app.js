@@ -85,6 +85,14 @@
       b.classList.toggle("on", !!u);
       b.title = u ? `Connecté : ${u.email}` : "Se connecter / créer un compte";
       b.querySelector(".lbl").textContent = u ? " Mon compte" : " Connexion";
+      // Lien vers le panneau d'administration : affiché aux admins seulement (la page est de toute
+      // façon refusée par le serveur aux autres comptes).
+      if (u && u.role === "admin" && !$("#btn-admin")) {
+        const a = document.createElement("a");
+        a.id = "btn-admin"; a.className = "btn"; a.href = "admin/"; a.title = "Administration";
+        a.innerHTML = '⚙<span class="lbl"> Admin</span>';
+        b.before(a);
+      }
       return u;
     });
   const loginUrl = () => "compte.html?next=" + encodeURIComponent(location.pathname + location.search);
@@ -218,6 +226,8 @@
     return t && Date.now() - Date.parse(t) < 12 * 3600e3;
   };
 
+  const moderable = (p) => user && (user.role === "moderateur" || user.role === "admin") && p.demandes_suppression > 0;
+
   function statutTerrain(p) {
     if (p.signale_absent)
       return `<p class="statut absent">✖ Signalé disparu le ${fmtJour(p.derniere_demande || p.verifie)}
@@ -254,6 +264,10 @@
       </div>
       ${p.operateur ? `<p class="muted">Gestionnaire : ${esc(p.operateur)}</p>` : ""}
       ${statutTerrain(p)}
+      ${moderable(p) ? `<div class="moder">
+        <p><b>🛡 Modération</b> · ${p.demandes_suppression} demande(s) de suppression en attente</p>
+        <div class="row"><button type="button" data-mod="rejeter" class="keep">Garder le panneau</button>
+          <button type="button" data-mod="approuver" class="drop">Retirer de la carte</button></div></div>` : ""}
       <p class="muted dates">✔ Dernier check : ${fmtRel(p.derniere_confirmation, "jamais")}<br>
         ✖ Dernier signalement : ${fmtRel(p.dernier_signalement, "aucun")}</p>
       <div class="btns">
@@ -280,6 +294,29 @@
 
     const body = $("#panel-body"), form = body.querySelector("form.signal"), msg = body.querySelector(".msg");
     const say = (t, err) => { msg.hidden = false; msg.textContent = t; msg.className = "msg" + (err ? " err" : ""); };
+
+    for (const mb of body.querySelectorAll("[data-mod]")) mb.addEventListener("click", async () => {
+      const d = mb.dataset.mod;
+      if (d === "approuver" && !confirm("Retirer ce panneau de la carte ? (réversible par un admin)")) return;
+      mb.disabled = true;
+      try {
+        const res = await fetch(`${API}/moderation/panneaux/${encodeURIComponent(id)}/${d}`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok) { say(j.erreur || `Échec (${res.status})`, true); mb.disabled = false; return; }
+        const t = await getJSON(API + "/etat").catch(() => null);
+        if (t) { computeEtat(p, t.panneaux[id] || {}); }
+        if (d === "approuver") {
+          data.features = data.features.filter((x) => x.id !== id);
+          byId.delete(id);
+          map.getSource("panneaux").setData(data);
+          showPanel(`<p class="statut ok">Panneau retiré de la carte.</p>`);
+          return;
+        }
+        map.getSource("panneaux").setData(data);
+        openPanneau(id);
+      } catch { say("Pas de connexion : réessayez plus tard.", true); mb.disabled = false; }
+    });
 
     body.querySelector('[data-act="confirm"]').addEventListener("click", async (e) => {
       if (!user) return goLogin();

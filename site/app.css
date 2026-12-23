@@ -107,6 +107,13 @@ select { max-width: 13rem; }
 }
 .dates { margin: .4rem 0; line-height: 1.5; }
 
+/* ---- modération (fiche du panneau, rôles modérateur et admin) ---- */
+.moder { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: .5rem .7rem; margin: .5rem 0; font-size: .9rem; }
+.moder p { margin: 0 0 .4rem; }
+.moder .row { display: flex; gap: .4rem; flex-wrap: wrap; }
+.moder .keep { background: #16a34a; color: #fff; }
+.moder .drop { background: #dc2626; color: #fff; }
+
 /* ---- application installée (PWA) ---- */
 .pwa-toast { position: fixed; z-index: 50; left: 50%; transform: translateX(-50%);
   bottom: max(1rem, env(safe-area-inset-bottom)); width: min(28rem, calc(100% - 1.5rem));
@@ -141,7 +148,7 @@ select { max-width: 13rem; }
   header { flex-wrap: nowrap; gap: .4rem; }
   .actions { flex-wrap: nowrap; gap: .3rem; min-width: 0; }
   #commune { max-width: 9.5rem; min-width: 0; }
-  #btn-near .lbl, #btn-compte .lbl { display: none; }
+  #btn-near .lbl, #btn-compte .lbl, #btn-admin .lbl { display: none; }
   body:not(.page-compte) header .titre { display: none; }
   #commune { flex: 1; max-width: none; }
   .actions { flex: 1; }

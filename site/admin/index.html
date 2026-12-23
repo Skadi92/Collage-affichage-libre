@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration — Affichage libre 92</title>
+<meta name="theme-color" content="#1f2937">
+<link rel="icon" type="image/png" href="../icons/favicon-32.png">
+<link rel="stylesheet" href="../app.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="page-admin">
+<header>
+  <h1><a href="../" class="home">📌 <span class="t">Affichage libre</span> <span class="dep">92</span></a> <span class="adm-badge">admin</span></h1>
+  <div class="actions"><a class="btn" href="../">🗺<span class="lbl"> Carte</span></a> <a class="btn" href="../compte.html">👤<span class="lbl"> Mon compte</span></a></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="comptes" aria-selected="true">👥 Comptes <span class="n" id="n-comptes"></span></button>
+  <button role="tab" data-tab="signalements" aria-selected="false">✖ Signalements <span class="n" id="n-sig"></span></button>
+  <button role="tab" data-tab="journal" aria-selected="false">🧾 Journal</button>
+</nav>
+
+<main class="adm">
+  <div id="notice" class="notice" hidden></div>
+
+  <!-- Comptes -->
+  <section data-vue="comptes">
+    <div class="adm-bar">
+      <input type="search" id="q" placeholder="Rechercher une adresse…" autocomplete="off">
+      <div class="st-chips" id="f-role">
+        <button data-f="tous" class="on">Tous</button>
+        <button data-f="admin">Admins</button>
+        <button data-f="moderateur">Modérateurs</button>
+        <button data-f="membre">Membres</button>
+        <button data-f="bloque">Suspendus</button>
+        <button data-f="non_verifie">Non confirmés</button>
+      </div>
+    </div>
+    <details class="aide">
+      <summary>Les rôles</summary>
+      <ul>
+        <li><b>Membre</b> : confirme qu'un panneau est là, signale ceux qui ont disparu (rôle par défaut).</li>
+        <li><b>Modérateur</b> : en plus, valide ou rejette les signalements, directement sur la fiche du panneau.</li>
+        <li><b>Admin</b> : en plus, accède à cette page (comptes, rôles, suspensions, journal).</li>
+      </ul>
+      <p class="muted">Suspendre un compte le déconnecte partout et l'empêche de se reconnecter ; ses
+      confirmations restent. Supprimer efface l'adresse ; ses retours restent, anonymes. Vous ne pouvez
+      pas modifier votre propre compte ici.</p>
+    </details>
+    <div id="comptes" class="adm-list"></div>
+  </section>
+
+  <!-- Signalements -->
+  <section data-vue="signalements" hidden>
+    <div class="adm-bar">
+      <div class="st-chips" id="f-sig">
+        <button data-s="open" class="on">À traiter</button>
+        <button data-s="approved">Panneaux retirés</button>
+      </div>
+    </div>
+    <div id="signalements" class="adm-list"></div>
+  </section>
+
+  <!-- Journal -->
+  <section data-vue="journal" hidden>
+    <div id="journal" class="adm-list"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlg-form">
+    <h3 id="dlg-titre"></h3>
+    <div id="dlg-corps"></div>
+    <div class="row"><button value="annuler" formnovalidate>Annuler</button>
+      <button value="ok" class="danger" id="dlg-ok">Confirmer</button></div>
+  </form>
+</dialog>
+
+<script src="admin.js"></script>
+</body>
+</html>

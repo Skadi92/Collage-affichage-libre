@@ -8,6 +8,8 @@
   python3 scripts/moderation.py stats
   python3 scripts/moderation.py comptes             liste des comptes
   python3 scripts/moderation.py lien-reset <email>  lien de réinitialisation (si les mails n'arrivent pas)
+  python3 scripts/moderation.py role <email> <membre|moderateur|admin>   change le rôle (secours :
+                                                    le panneau web /admin/ fait la même chose)
 
 <id> = identifiant du panneau (ex. osm:node/6652984052). La décision s'applique à
 toutes les demandes en attente pour ce panneau.
@@ -102,12 +104,13 @@ def restaurer(pid):
 
 def comptes():
     with db() as c:
-        for r in c.execute("""SELECT u.email, u.created, u.verified, u.last_login,
+        for r in c.execute("""SELECT u.email, u.created, u.verified, u.last_login, u.role, u.bloque,
                                 (SELECT COUNT(*) FROM events e WHERE e.user_id=u.id) n
                               FROM users u ORDER BY u.created"""):
             print(f"{r['email']:40} inscrit {r['created'][:10]}  "
                   f"{'confirmé' if r['verified'] else 'NON confirmé':12} "
-                  f"dernière connexion {(r['last_login'] or '-')[:10]}  {r['n']} action(s)")
+                  f"dernière connexion {(r['last_login'] or '-')[:10]}  {r['n']} action(s)  "
+                  f"{r['role']}{'  SUSPENDU' if r['bloque'] else ''}")
 
 
 def lien_reset(email):
@@ -126,6 +129,20 @@ def lien_reset(email):
                    t.isoformat(timespec="seconds"), (t + timedelta(hours=24)).isoformat(timespec="seconds")))
     print("Lien valable 24 h, à transmettre à la personne (il active aussi le compte) :")
     print(f"https://collage.dev-skadi.com/compte.html?reset={tok}")
+
+
+def role(email, r):
+    if r not in ("membre", "moderateur", "admin"):
+        sys.exit("Rôle : membre, moderateur ou admin")
+    t = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    with db() as c:
+        u = c.execute("SELECT id, role FROM users WHERE email=?", (email.strip().lower(),)).fetchone()
+        if not u:
+            sys.exit("Aucun compte avec cette adresse.")
+        c.execute("UPDATE users SET role=? WHERE id=?", (r, u["id"]))
+        c.execute("INSERT INTO admin_log (created, actor, action, cible, detail) VALUES (?,?,?,?,?)",
+                  (t, "console", "role", email.strip().lower(), f"{u['role']} → {r}"))
+    print(f"{email} : {u['role']} → {r}")
 
 
 def stats():
@@ -151,6 +168,8 @@ if __name__ == "__main__":
         comptes()
     elif a[0] == "lien-reset" and len(a) == 2:
         lien_reset(a[1])
+    elif a[0] == "role" and len(a) == 3:
+        role(a[1], a[2])
     elif a[0] == "stats":
         stats()
     else:
