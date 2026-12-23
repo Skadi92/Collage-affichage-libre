@@ -182,6 +182,31 @@ def load_seine_ouest():
     return out
 
 
+COMMUNES_DIR = ROOT / "data" / "communes"
+
+
+def load_listes_communales():
+    """Listes publiées par les mairies, positionnées à la main (data/communes/*.geojson)."""
+    out = []
+    for path in sorted(COMMUNES_DIR.glob("*.geojson")):
+        gj = json.loads(path.read_text())
+        meta = gj.get("metadata", {})
+        for f in gj["features"]:
+            p = f["properties"]
+            lon, lat = f["geometry"]["coordinates"]
+            out.append({
+                "id": f["id"], "lon": lon, "lat": lat,
+                "adresse": p.get("adresse", ""), "detail": p.get("detail", ""),
+                "type": p.get("type", "panneau"), "taille": p.get("taille", ""),
+                "operateur": p.get("operateur", f"Ville de {meta.get('commune', '')}".strip()),
+                "verifie": p.get("verifie", ""), "osm": "",
+                "source": "mairie", "source_url": meta.get("source_url", ""),
+                "precision": p.get("precision", ""),
+            })
+        log(f"liste communale {path.name}: {len(gj['features'])} panneaux")
+    return out
+
+
 # --------------------------------------------------------------------------- fusion
 def metres(a, b):
     k = 111_320
@@ -194,7 +219,9 @@ def merge(official, osm):
     dups = 0
     for o in osm:
         twin = min(official, key=lambda p: metres(p, o), default=None)
-        if twin and metres(twin, o) < DEDUP_METRES:
+        # Point officiel positionné approximativement : rayon de fusion plus large.
+        rayon = 80 if twin and twin.get("precision") else DEDUP_METRES
+        if twin and metres(twin, o) < rayon:
             dups += 1
             twin["osm"] = twin["osm"] or o["osm"]
             twin["verifie"] = max(twin["verifie"], o["verifie"])
@@ -210,6 +237,7 @@ def main():
     for dep in DEPARTEMENTS:
         communes += load_communes(dep)
         osm += load_osm(dep)
+    official += load_listes_communales()
     if "92" in DEPARTEMENTS:
         try:
             official += load_seine_ouest()

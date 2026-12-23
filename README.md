@@ -10,6 +10,7 @@ du code de l'environnement) des Hauts-de-Seine : **https://collage.dev-skadi.com
 | [OpenStreetMap](https://www.openstreetmap.org) via Overpass | panneaux tagués `advertising=*` + `message=opinion…`, `legal_type:FR=opinions/associations`, ou « Affichage libre » dans `name`/`description`/`note` |
 | [Open data Seine Ouest](https://data.seineouest.fr/explore/dataset/mobilier-daffichage-dopinion/) | relevé officiel GPSO (Boulogne, Issy, Meudon, Chaville, Sèvres, Vanves, Ville-d'Avray, Marnes) |
 | [geo.api.gouv.fr](https://geo.api.gouv.fr) | contours des communes |
+| `data/communes/*.geojson` | listes publiées par les mairies, positionnées à la main (champ `precision`) — Saint-Cloud : [saintcloud.fr](https://www.saintcloud.fr/la-vie-municipale) |
 
 Les points OSM à moins de 30 m d'un point officiel sont fusionnés.
 Pour corriger la carte, on corrige **OpenStreetMap** (par ex. avec

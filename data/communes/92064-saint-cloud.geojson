@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "commune": "Saint-Cloud",
+    "insee": "92064",
+    "source": "Ville de Saint-Cloud — « La vie municipale », rubrique Affichage libre",
+    "source_url": "https://www.saintcloud.fr/la-vie-municipale",
+    "consulte": "2026-12-23",
+    "methode": "Liste textuelle de la mairie (6 emplacements, installés fin août / début septembre 2025). Positionnés à partir d'OpenStreetMap (carrefours, arrêts) et de la Base Adresse Nationale ; recoupés avec le relevé photo publié par un conseiller municipal (rafaelmaychmaz.com, 01/09/2025) pour la face d'affichage. Positions à ±50–100 m : à confirmer sur place."
+  },
+  "features": [
+    {
+      "type": "Feature", "id": "ville:92064:magenta",
+      "geometry": { "type": "Point", "coordinates": [2.20705, 48.84231] },
+      "properties": { "adresse": "Place Magenta, le long du boulevard de la République",
+        "detail": "rond-point Magenta · recto/verso", "precision": "~50 m" }
+    },
+    {
+      "type": "Feature", "id": "ville:92064:buzenval",
+      "geometry": { "type": "Point", "coordinates": [2.205898, 48.851648] },
+      "properties": { "adresse": "Devant le 83 rue de Buzenval",
+        "detail": "vers la rue du Camp-Canadien · recto seul", "precision": "~30 m" }
+    },
+    {
+      "type": "Feature", "id": "ville:92064:gymnase-dassault",
+      "geometry": { "type": "Point", "coordinates": [2.21335, 48.85948] },
+      "properties": { "adresse": "Boulevard de la République, devant le gymnase Dassault",
+        "detail": "angle bd Louis-Loucheur · recto seul", "precision": "~50 m" }
+    },
+    {
+      "type": "Feature", "id": "ville:92064:quai-dassault",
+      "geometry": { "type": "Point", "coordinates": [2.22240, 48.85850] },
+      "properties": { "adresse": "Quai Marcel-Dassault, à l'angle de la rue Charles-Blum",
+        "detail": "recto/verso", "precision": "~100 m" }
+    },
+    {
+      "type": "Feature", "id": "ville:92064:tram-milons",
+      "geometry": { "type": "Point", "coordinates": [2.22124, 48.84984] },
+      "properties": { "adresse": "Boulevard Jules-Peltier, accès aux quais du tram T2",
+        "detail": "station Les Milons · recto/verso", "precision": "~50 m" }
+    },
+    {
+      "type": "Feature", "id": "ville:92064:gare-routiere",
+      "geometry": { "type": "Point", "coordinates": [2.22190, 48.84260] },
+      "properties": { "adresse": "Gare routière du Parc de Saint-Cloud",
+        "detail": "station de tram T2 Parc de Saint-Cloud · recto/verso", "precision": "~100 m" }
+    }
+  ]
+}

@@ -245,7 +245,9 @@
       <div class="muted">${esc(p.commune)}${p.detail ? " · " + esc(p.detail) : ""}</div>
       <div class="badges">
         <span class="badge ${p.etat}">${badge}${p.etat === "absent" ? "" : " · " + fmtDate(p.verifie)}</span>
-        ${p.officiel ? '<span class="badge official">relevé officiel</span>' : '<span class="badge">OpenStreetMap</span>'}
+        ${p.source === "mairie" ? `<a class="badge official" href="${esc(p.source_url)}" target="_blank" rel="noopener">liste de la mairie</a>`
+          : p.officiel ? '<span class="badge official">relevé officiel</span>' : '<span class="badge">OpenStreetMap</span>'}
+        ${p.precision ? `<span class="badge" title="Position déduite de la description de la mairie : à confirmer sur place">position ${esc(p.precision)}</span>` : ""}
         ${fmtTaille(p.taille) ? `<span class="badge">${esc(fmtTaille(p.taille))}</span>` : ""}
         ${p.type === "colonne" ? '<span class="badge">colonne</span>' : ""}
         ${dist}
