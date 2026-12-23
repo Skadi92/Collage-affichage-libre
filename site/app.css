@@ -78,6 +78,27 @@ tr[data-insee]:hover { background: #f3f4f6; }
 }
 .btns a.primary { background: var(--bg); color: #fff; grid-column: 1 / -1; }
 .btns a:hover { filter: brightness(.95); }
+.btns .act { padding: .6rem .4rem; border-radius: 8px; font-size: .9rem; }
+.btns .act.confirm { background: #dcfce7; color: #166534; }
+.btns .act.delete  { background: #fee2e2; color: #991b1b; }
+.btns .act:hover:not(:disabled) { filter: brightness(.95); }
+.btns .act:disabled { opacity: .6; cursor: default; }
+
+.statut { font-size: .85rem; padding: .45rem .6rem; border-radius: 8px; margin: .5rem 0; }
+.statut.ok { background: #f0fdf4; color: #166534; }
+.statut.absent { background: #f3f4f6; color: #374151; border-left: 3px solid #9ca3af; }
+.badge.absent { background: #e5e7eb; color: #374151; }
+
+form.signal { margin-top: .8rem; padding: .7rem; border: 1px solid #fecaca; border-radius: 8px; background: #fff7f7; }
+form.signal p { margin: 0 0 .5rem; }
+form.signal label { display: block; font-size: .9rem; padding: .2rem 0; cursor: pointer; }
+form.signal textarea { width: 100%; margin-top: .4rem; font: inherit; font-size: .85rem;
+  border: 1px solid #ddd; border-radius: 6px; padding: .4rem; resize: vertical; }
+form.signal .row { display: flex; gap: .4rem; justify-content: flex-end; margin-top: .5rem; }
+form.signal .cancel { background: #e5e7eb; color: #111; }
+form.signal .send { background: #991b1b; color: #fff; }
+.msg { font-size: .85rem; color: #166534; }
+.msg.err { color: #b91c1c; }
 
 .near { list-style: none; padding: 0; margin: 0; }
 .near li { padding: .45rem 0; border-bottom: 1px solid #eee; cursor: pointer; display: flex; justify-content: space-between; gap: .5rem; }

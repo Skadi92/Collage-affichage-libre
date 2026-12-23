@@ -1,3 +1,5 @@
 # Généré chaque nuit par scripts/import.py
 site/data/
+# Base de l'API (données de terrain, IP hachées)
+state/
 __pycache__/

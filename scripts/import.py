@@ -162,7 +162,9 @@ def load_seine_ouest():
         geo = p.get("geo_point_2d") or {}
         if not geo:
             continue
-        ident = p.get("mobilier_code_etendu") or p.get("code_emplacement")
+        # Identifiant stable : code mobilier ; à défaut, position arrondie (~1 m).
+        ident = (p.get("mobilier_code_etendu") or p.get("code_emplacement")
+                 or p.get("mobilier_code_terrain") or f"geo:{geo['lat']:.5f},{geo['lon']:.5f}")
         modele = p.get("modele_mobilier") or ""
         out.append({
             "id": f"so:{ident}",

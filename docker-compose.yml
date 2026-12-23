@@ -1,4 +1,5 @@
-# Site statique servi par nginx, exposé uniquement en local → Traefik (https://collage.dev-skadi.com)
+# Carte (nginx) + API de terrain (Python stdlib), exposés uniquement en local
+# → Traefik (https://collage.dev-skadi.com). nginx sert le site et relaie /api/ vers l'API.
 services:
   web:
     image: nginx:alpine
@@ -6,4 +7,20 @@ services:
     volumes:
       - ./site:/usr/share/nginx/html:ro
       - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [api]
+    restart: unless-stopped
+
+  api:
+    image: python:3.13-alpine
+    command: ["python", "-u", "/app/server.py"]
+    working_dir: /app
+    environment:
+      DB_PATH: /state/collage.db
+      DATA_PATH: /data/panneaux.geojson
+    volumes:
+      - ./api:/app:ro
+      - ./state:/state                 # base SQLite (confirmations, demandes) — hors git
+      - ./site/data:/data:ro           # référentiel des panneaux (import nocturne)
+    read_only: true
+    tmpfs: [/tmp]
     restart: unless-stopped

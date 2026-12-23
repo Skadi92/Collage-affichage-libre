@@ -3,7 +3,12 @@
   "use strict";
 
   const DATA_URL = "data/panneaux.geojson";
-  const FRESH_DAYS = 730;           // « vérifié récemment » = moins de 2 ans
+  const FRESH_DAYS = 730;
+  const API = "api";
+  const RAISONS = {
+    disparu: "Il a disparu", detruit: "Détruit / arraché", deplace: "Il a été déplacé",
+    inutilisable: "Inaccessible / inutilisable", autre: "Autre",
+  };           // « vérifié récemment » = moins de 2 ans
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -27,22 +32,41 @@
   let data = null, byId = new Map(), me = null, selected = null;
 
   /* ------------------------------------------------------------------ données */
-  function enrich(gj) {
-    const now = Date.now();
+  // État « terrain » d'un panneau : source + confirmations / signalements (API).
+  function computeEtat(p, terrain) {
+    const t0 = terrain || {};
+    p.confirmations = t0.confirmations || 0;
+    p.derniere_confirmation = t0.derniere_confirmation || null;
+    p.signale_absent = !!t0.signale_absent;
+    p.demandes_suppression = t0.demandes_suppression || 0;
+    p.derniere_demande = t0.derniere_demande || null;
+    // Date de vérification = la plus récente entre la source et la dernière confirmation.
+    p.verifie = [p.verifie_source, p.derniere_confirmation].filter(Boolean).sort().pop() || "";
+    const t = p.verifie ? Date.parse(p.verifie) : NaN;
+    p.age_jours = isNaN(t) ? null : Math.round((Date.now() - t) / 864e5);
+    p.etat = p.signale_absent ? "absent"
+      : p.age_jours !== null && p.age_jours <= FRESH_DAYS ? "ok" : "old";
+  }
+
+  function enrich(gj, terrain) {
+    const etats = (terrain && terrain.panneaux) || {};
+    gj.features = gj.features.filter((f) => !(etats[f.id] && etats[f.id].supprime));
     for (const f of gj.features) {
       const p = f.properties;
-      const t = p.verifie ? Date.parse(p.verifie) : NaN;
-      p.age_jours = isNaN(t) ? null : Math.round((now - t) / 864e5);
-      p.etat = p.age_jours !== null && p.age_jours <= FRESH_DAYS ? "ok" : "old";
+      p.verifie_source = p.verifie;
       p.officiel = p.source !== "osm";
+      computeEtat(p, etats[f.id]);
       byId.set(f.id, f);
     }
     return gj;
   }
 
-  const dataReady = fetch(DATA_URL, { cache: "no-cache" })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((gj) => (data = enrich(gj)));
+  const getJSON = (u) => fetch(u, { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error(`${u} : ${r.status}`); return r.json(); });
+  // L'API peut être indisponible : la carte reste utilisable sans l'état terrain.
+  const terrainReady = getJSON(API + "/etat").catch((e) => { console.warn(e); return null; });
+  const dataReady = Promise.all([getJSON(DATA_URL), terrainReady])
+    .then(([gj, terrain]) => (data = enrich(gj, terrain)));
 
   /* ------------------------------------------------------------------ carte */
   // « style.load » plutôt que « load » : les panneaux s'affichent sans attendre toutes les tuiles du fond.
@@ -73,7 +97,8 @@
       id: "points", type: "circle", source: "panneaux", filter: ["!", ["has", "point_count"]],
       paint: {
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 5, 16, 9, 19, 13],
-        "circle-color": ["match", ["get", "etat"], "ok", "#16a34a", "#f59e0b"],
+        "circle-color": ["match", ["get", "etat"], "ok", "#16a34a", "absent", "#9ca3af", "#f59e0b"],
+        "circle-opacity": ["match", ["get", "etat"], "absent", .75, 1],
         "circle-stroke-color": ["case",
           ["boolean", ["feature-state", "sel"], false], "#111",
           ["get", "officiel"], "#1d4ed8", "#ffffff"],
@@ -140,6 +165,26 @@
   }
   const fmtDist = (m) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`);
 
+  const fmtJour = (iso) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+
+  // Ce que ce navigateur a déjà fait (affichage seulement ; l'API fait foi pour les comptes).
+  const mine = JSON.parse(localStorage.getItem("collage.actions") || "{}");
+  const remember = (id, kind) => {
+    mine[id] = { ...(mine[id] || {}), [kind]: new Date().toISOString() };
+    localStorage.setItem("collage.actions", JSON.stringify(mine));
+  };
+  const recent = (id, kind) => mine[id]?.[kind] && Date.now() - Date.parse(mine[id][kind]) < 12 * 3600e3;
+
+  function statutTerrain(p) {
+    if (p.signale_absent)
+      return `<p class="statut absent">✖ Signalé disparu le ${fmtJour(p.derniere_demande || p.verifie)}
+        — en attente de vérification. S'il est toujours là, confirmez-le.</p>`;
+    if (p.confirmations)
+      return `<p class="statut ok">✔ Confirmé présent le ${fmtJour(p.derniere_confirmation)}
+        ${p.confirmations > 1 ? `(${p.confirmations} confirmations)` : ""}</p>`;
+    return "";
+  }
+
   function openPanneau(id, fly = false) {
     const f = byId.get(id);
     if (!f) return;
@@ -148,40 +193,80 @@
     if (fly) map.flyTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), 17) });
     history.replaceState(null, "", `?p=${encodeURIComponent(id)}${location.hash}`);
 
-    const osmLink = p.osm ? `https://www.openstreetmap.org/${p.osm}` : null;
-    const fix = p.osm
-      ? `https://mapcomplete.org/advertising.html?z=19&lat=${lat}&lon=${lon}#${p.osm}`
-      : `https://mapcomplete.org/advertising.html?z=19&lat=${lat}&lon=${lon}`;
     const dist = me ? `<span class="badge">à ${fmtDist(distance(me, [lon, lat]))}</span>` : "";
+    const badge = { ok: "✔ vérifié", old: "⚠ à vérifier", absent: "✖ signalé disparu" }[p.etat];
+    const dejaConf = recent(id, "confirm"), dejaSig = recent(id, "delete_request");
 
     showPanel(`
       <h3>${esc(p.adresse || (p.type === "colonne" ? "Colonne d'affichage" : "Panneau d'affichage libre"))}</h3>
       <div class="muted">${esc(p.commune)}${p.detail ? " · " + esc(p.detail) : ""}</div>
       <div class="badges">
-        <span class="badge ${p.etat}">${p.etat === "ok" ? "✔ vérifié" : "⚠ à vérifier"} · ${fmtDate(p.verifie)}</span>
+        <span class="badge ${p.etat}">${badge}${p.etat === "absent" ? "" : " · " + fmtDate(p.verifie)}</span>
         ${p.officiel ? '<span class="badge official">relevé officiel</span>' : '<span class="badge">OpenStreetMap</span>'}
         ${fmtTaille(p.taille) ? `<span class="badge">${esc(fmtTaille(p.taille))}</span>` : ""}
         ${p.type === "colonne" ? '<span class="badge">colonne</span>' : ""}
         ${dist}
       </div>
       ${p.operateur ? `<p class="muted">Gestionnaire : ${esc(p.operateur)}</p>` : ""}
+      ${statutTerrain(p)}
       <div class="btns">
         <a class="primary" target="_blank" rel="noopener"
            href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=walking">🧭 Itinéraire</a>
-        <a target="_blank" rel="noopener"
-           href="https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${me ? me[1] + "," + me[0] : ""}%3B${lat},${lon}">Itinéraire (OSM)</a>
-        <a target="_blank" rel="noopener" href="${fix}">✏️ Corriger / signaler</a>
-        ${osmLink ? `<a target="_blank" rel="noopener" href="${osmLink}">Voir dans OSM</a>` : ""}
-        <a href="#" data-copy="${esc(location.origin + location.pathname + "?p=" + encodeURIComponent(id))}">🔗 Copier le lien</a>
+        <button class="act confirm" data-act="confirm" ${dejaConf ? "disabled" : ""}>
+          ${dejaConf ? "✔ Confirmé, merci" : "✔ Il est bien là"}</button>
+        <button class="act delete" data-act="delete" ${dejaSig ? "disabled" : ""}>
+          ${dejaSig ? "Signalement envoyé" : "✖ Il n'est plus là"}</button>
       </div>
-      <p class="muted" style="margin-top:.8rem">Réf. ${esc(id)}</p>`);
+      <form class="signal" hidden>
+        <p><b>Demander la suppression de ce panneau</b><br>
+        <span class="muted">La demande sera vérifiée avant de retirer le panneau de la carte.</span></p>
+        ${Object.entries(RAISONS).map(([k, v], i) =>
+          `<label><input type="radio" name="raison" value="${k}" ${i ? "" : "checked"}> ${v}</label>`).join("")}
+        <textarea name="commentaire" maxlength="300" rows="2"
+          placeholder="Précision (facultatif) : nouvel emplacement, depuis quand…"></textarea>
+        <div class="row"><button type="button" class="cancel">Annuler</button>
+          <button type="submit" class="send">Envoyer la demande</button></div>
+      </form>
+      <p class="msg" hidden></p>`);
 
-    const c = $("#panel-body [data-copy]");
-    c.addEventListener("click", async (e) => {
-      e.preventDefault();
-      try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = "✔ Lien copié"; }
-      catch { prompt("Lien du panneau :", c.dataset.copy); }
+    const body = $("#panel-body"), form = body.querySelector("form.signal"), msg = body.querySelector(".msg");
+    const say = (t, err) => { msg.hidden = false; msg.textContent = t; msg.className = "msg" + (err ? " err" : ""); };
+
+    body.querySelector('[data-act="confirm"]').addEventListener("click", async (e) => {
+      e.target.disabled = true;
+      const r = await send(id, "confirmer");
+      if (r) { remember(id, "confirm"); openPanneau(id); }
+      else e.target.disabled = false;
     });
+    body.querySelector('[data-act="delete"]').addEventListener("click", () => {
+      form.hidden = false; form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    form.querySelector(".cancel").addEventListener("click", () => (form.hidden = true));
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector(".send"); btn.disabled = true;
+      const fd = new FormData(form);
+      const r = await send(id, "signaler-absent", { raison: fd.get("raison"), commentaire: fd.get("commentaire") });
+      if (r) { remember(id, "delete_request"); openPanneau(id); }
+      else btn.disabled = false;
+    });
+
+    async function send(pid, action, payload = {}) {
+      try {
+        const res = await fetch(`${API}/panneaux/${encodeURIComponent(pid)}/${action}`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+        });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok) { say(j.erreur ? `Échec : ${j.erreur}` : `Échec (${res.status})`, true); return null; }
+        const pp = byId.get(pid).properties;
+        computeEtat(pp, j.etat);
+        map.getSource("panneaux").setData(data);
+        return j;
+      } catch {
+        say("Pas de connexion : réessayez plus tard.", true);
+        return null;
+      }
+    }
   }
 
   /* ------------------------------------------------------------------ communes */
@@ -248,7 +333,7 @@
       showPanel(`<h2>Les 10 panneaux les plus proches</h2>
         <ul class="near">${list.map(({ f, d }) => `
           <li data-id="${esc(f.id)}"><span>${esc(f.properties.adresse || "Panneau")}<br>
-          <span class="muted">${esc(f.properties.commune)} · ${f.properties.etat === "ok" ? "vérifié" : "à vérifier"}</span></span>
+          <span class="muted">${esc(f.properties.commune)} · ${{ ok: "vérifié", old: "à vérifier", absent: "signalé disparu" }[f.properties.etat]}</span></span>
           <b>${fmtDist(d)}</b></li>`).join("")}</ul>
         ${list[0] && list[0].d > 5000 ? '<p class="muted">Vous semblez loin des zones couvertes.</p>' : ""}`);
       $("#panel-body .near").addEventListener("click", (e) => {
