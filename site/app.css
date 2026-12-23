@@ -142,3 +142,19 @@ form.signal .send { background: #991b1b; color: #fff; }
 .near li { padding: .45rem 0; border-bottom: 1px solid #eee; cursor: pointer; display: flex; justify-content: space-between; gap: .5rem; }
 .near li:hover { background: #f9fafb; }
 .near b { white-space: nowrap; }
+
+/* ---- géolocalisation ---- */
+.ctrl-locate span { font-size: 20px; line-height: 29px; color: #1d4ed8; }
+body.locating .ctrl-locate span { display: inline-block; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.me-dot { width: 16px; height: 16px; border-radius: 50%; background: #2563eb;
+  border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 0 0 0 rgba(37,99,235,.5);
+  animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 0 0 14px rgba(37,99,235,0); }
+  100% { box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 0 0 0 rgba(37,99,235,0); } }
+.geo-h { font-size: .9rem; margin: .8rem 0 .3rem; }
+.geo-steps { margin: .2rem 0 .6rem; padding-left: 1.2rem; font-size: .9rem; line-height: 1.45; }
+.geo-steps li { margin: .25rem 0; }
+.geo-other { margin-top: .8rem; font-size: .9rem; }
+.geo-other summary { cursor: pointer; color: #1d4ed8; }
+.btns .act:not(.confirm):not(.delete) { background: #f3f4f6; color: #111; }

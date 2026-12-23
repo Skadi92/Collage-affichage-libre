@@ -23,10 +23,18 @@
   window.collageMap = map;          // pratique pour déboguer depuis la console
   map.on("error", (e) => console.error("[carte]", e.error?.message || e));
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
-  const geoloc = new maplibregl.GeolocateControl({
-    positionOptions: { enableHighAccuracy: true }, trackUserLocation: true, showAccuracyCircle: true,
-  });
-  map.addControl(geoloc, "bottom-right");
+  // Bouton de localisation maison : celui de MapLibre se désactive sans rien dire quand
+  // l'autorisation est refusée ; le nôtre explique comment la réactiver.
+  map.addControl({
+    onAdd() {
+      const d = document.createElement("div");
+      d.className = "maplibregl-ctrl maplibregl-ctrl-group";
+      d.innerHTML = '<button type="button" class="ctrl-locate" title="Me localiser" aria-label="Me localiser"><span>◎</span></button>';
+      d.firstChild.addEventListener("click", () => flyToMe());
+      return d;
+    },
+    onRemove() {},
+  }, "bottom-right");
   map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
 
   let data = null, byId = new Map(), me = null, selected = null;
@@ -344,35 +352,168 @@
     });
   });
 
-  /* ------------------------------------------------------------------ près de moi */
-  geoloc.on("geolocate", (pos) => { me = [pos.coords.longitude, pos.coords.latitude]; });
+  /* ------------------------------------------------------------------ géolocalisation */
+  // Un site ne peut pas redemander une autorisation refusée : seul l'utilisateur peut la
+  // réactiver dans les réglages. On détecte le refus et on affiche la marche à suivre.
+  const UA = navigator.userAgent;
+  const IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const ANDROID = /Android/.test(UA);
+  const BROWSER = /CriOS/.test(UA) ? "chrome-ios" : /FxiOS/.test(UA) ? "firefox-ios"
+    : /SamsungBrowser/.test(UA) ? "samsung" : /Edg\//.test(UA) ? "edge" : /Firefox\//.test(UA) ? "firefox"
+    : /Chrome\//.test(UA) ? "chrome" : /Safari\//.test(UA) ? "safari" : "autre";
+  const MAC = /Macintosh/.test(UA) && !IOS;
 
+  const IOS_LOC = "dans <b>Réglages</b> de l'iPhone → <b>Confidentialité et sécurité</b> → <b>Service de localisation</b> : activé";
+  const GUIDES = {
+    "ios-safari": ["iPhone / iPad — Safari", [
+      "Touchez <b>aA</b> (ou l'icône à gauche de l'adresse) → <b>Réglages du site web</b> → <b>Position</b> → <b>Autoriser</b>.",
+      `Si ça ne suffit pas : ${IOS_LOC}, puis <b>Sites web Safari</b> → <b>Lorsque l'app est active</b>.`,
+      "Revenez ici et touchez <b>Réessayer</b>."]],
+    "ios-chrome-ios": ["iPhone / iPad — Chrome", [
+      `${IOS_LOC[0].toUpperCase() + IOS_LOC.slice(1)}, puis <b>Chrome</b> → <b>Lorsque l'app est active</b>.`,
+      "Revenez ici et touchez <b>Réessayer</b> ; acceptez la demande de Chrome."]],
+    "ios-firefox-ios": ["iPhone / iPad — Firefox", [
+      `${IOS_LOC[0].toUpperCase() + IOS_LOC.slice(1)}, puis <b>Firefox</b> → <b>Lorsque l'app est active</b>.`,
+      "Revenez ici et touchez <b>Réessayer</b>."]],
+    "android-chrome": ["Android — Chrome", [
+      "Touchez l'icône à gauche de l'adresse (<b>⚙</b> ou cadenas) → <b>Autorisations</b> → <b>Position</b> → <b>Autoriser</b>.",
+      "Vérifiez que la localisation du téléphone est activée : faites glisser depuis le haut de l'écran → <b>Localisation</b>.",
+      "Touchez <b>Réessayer</b>."]],
+    "android-samsung": ["Android — Samsung Internet", [
+      "Menu <b>☰</b> → <b>Paramètres</b> → <b>Sites et téléchargements</b> → <b>Autorisations des sites</b> → <b>Position</b> : retirez le blocage de ce site.",
+      "Vérifiez que la <b>Localisation</b> du téléphone est activée (volet du haut).",
+      "Touchez <b>Réessayer</b>."]],
+    "android-firefox": ["Android — Firefox", [
+      "Touchez le cadenas à gauche de l'adresse → <b>Position</b> → <b>Autorisée</b> (ou Paramètres → Autorisations des sites).",
+      "Vérifiez que la <b>Localisation</b> du téléphone est activée (volet du haut).",
+      "Touchez <b>Réessayer</b>."]],
+    "desktop-chrome": ["Ordinateur — Chrome / Edge", [
+      "Cliquez sur l'icône à gauche de l'adresse → <b>Position</b> (ou Paramètres du site) → <b>Autoriser</b>.",
+      MAC ? "Sur Mac : <b>Réglages Système</b> → <b>Confidentialité et sécurité</b> → <b>Service de localisation</b> → activez-le pour le navigateur."
+          : "Sous Windows : <b>Paramètres</b> → <b>Confidentialité</b> → <b>Localisation</b> : activée.",
+      "Cliquez sur <b>Réessayer</b>."]],
+    "desktop-firefox": ["Ordinateur — Firefox", [
+      "Cliquez sur l'icône à gauche de l'adresse → à côté de <b>Accéder à votre position</b>, cliquez sur <b>×</b> pour retirer le blocage.",
+      "Cliquez sur <b>Réessayer</b> et acceptez la demande."]],
+    "desktop-safari": ["Ordinateur — Safari", [
+      "Menu <b>Safari</b> → <b>Réglages</b> → <b>Sites web</b> → <b>Position</b> → ce site : <b>Autoriser</b>.",
+      "<b>Réglages Système</b> → <b>Confidentialité et sécurité</b> → <b>Service de localisation</b> : activé pour Safari.",
+      "Cliquez sur <b>Réessayer</b>."]],
+  };
+  const myGuide = IOS ? (BROWSER === "chrome-ios" || BROWSER === "firefox-ios" ? `ios-${BROWSER}` : "ios-safari")
+    : ANDROID ? (BROWSER === "samsung" ? "android-samsung" : BROWSER === "firefox" ? "android-firefox" : "android-chrome")
+    : BROWSER === "firefox" ? "desktop-firefox" : BROWSER === "safari" ? "desktop-safari" : "desktop-chrome";
+
+  const steps = (k) => `<ol class="geo-steps">${GUIDES[k][1].map((x) => `<li>${x}</li>`).join("")}</ol>`;
+  let pendingGeo = null;          // action à relancer dès que l'autorisation revient
+
+  function geoHelp(kind, retry) {
+    pendingGeo = retry;
+    const head = {
+      denied: ["📍 Localisation bloquée",
+        "Votre navigateur a refusé l'accès à votre position pour ce site. Par sécurité, un site ne peut pas "
+        + "redemander l'autorisation lui-même : il faut la réactiver dans les réglages."],
+      unavailable: ["📍 Position introuvable",
+        "Le navigateur n'arrive pas à obtenir votre position : la localisation de l'appareil est probablement désactivée."],
+      timeout: ["📍 Position trop lente",
+        "La position met trop de temps à arriver. Réessayez, idéalement à l'extérieur ou avec le Wi-Fi activé."],
+      unsupported: ["📍 Localisation indisponible", "Ce navigateur ne permet pas la localisation."],
+    }[kind];
+    const others = Object.keys(GUIDES).filter((k) => k !== myGuide);
+    showPanel(`<h2>${head[0]}</h2><p>${head[1]}</p>
+      ${kind === "denied" || kind === "unavailable" ? `<h3 class="geo-h">${GUIDES[myGuide][0]}</h3>${steps(myGuide)}` : ""}
+      <div class="btns">
+        ${kind !== "unsupported" ? '<button class="act confirm" data-geo="retry">↻ Réessayer</button>' : ""}
+        <button class="act" data-geo="commune">Choisir une commune</button>
+      </div>
+      ${kind === "denied" || kind === "unavailable" ? `<details class="geo-other"><summary>Autre appareil ou navigateur</summary>
+        ${others.map((k) => `<h3 class="geo-h">${GUIDES[k][0]}</h3>${steps(k)}`).join("")}</details>` : ""}`);
+    const body = $("#panel-body");
+    body.querySelector('[data-geo="retry"]')?.addEventListener("click", () => { closePanel(); retry && retry(); });
+    body.querySelector('[data-geo="commune"]').addEventListener("click", () => { closePanel(); $("#commune").focus(); });
+  }
+
+  // Quand l'utilisateur réautorise dans les réglages (desktop, Android), on relance tout seul.
+  navigator.permissions?.query({ name: "geolocation" }).then((st) => {
+    st.addEventListener("change", () => {
+      if (st.state === "granted" && pendingGeo) { const f = pendingGeo; pendingGeo = null; closePanel(); f(); }
+    });
+  }).catch(() => {});
+
+  async function permissionState() {
+    try { return (await navigator.permissions.query({ name: "geolocation" })).state; }
+    catch { return "inconnu"; }      // Safari ancien : on tente directement
+  }
+
+  function circle([lon, lat], m, n = 48) {
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const a = (i / n) * 2 * Math.PI;
+      pts.push([lon + (m / (111320 * Math.cos(lat * Math.PI / 180))) * Math.cos(a), lat + (m / 110540) * Math.sin(a)]);
+    }
+    return { type: "Feature", geometry: { type: "Polygon", coordinates: [pts] }, properties: {} };
+  }
+
+  let meMarker = null, watchId = null;
+  function showMe(pos) {
+    me = [pos.coords.longitude, pos.coords.latitude];
+    if (!meMarker) {
+      const el = document.createElement("div"); el.className = "me-dot";
+      meMarker = new maplibregl.Marker({ element: el }).setLngLat(me).addTo(map);
+    } else meMarker.setLngLat(me);
+    const acc = circle(me, Math.min(pos.coords.accuracy || 0, 2000));
+    if (map.getSource("me-acc")) map.getSource("me-acc").setData(acc);
+    else if (map.isStyleLoaded()) {
+      map.addSource("me-acc", { type: "geojson", data: acc });
+      map.addLayer({ id: "me-acc", type: "fill", source: "me-acc",
+        paint: { "fill-color": "#2563eb", "fill-opacity": .12 } }, map.getLayer("clusters") ? "clusters" : undefined);
+    }
+  }
+
+  // Obtient la position (et la suit ensuite). Rejette après avoir affiché l'aide si besoin.
+  const flyToMe = () => locate().then(() => map.flyTo({ center: me, zoom: Math.max(map.getZoom(), 16) })).catch(() => {});
+  // `retry` : ce qu'il faut relancer quand l'autorisation revient (bouton Réessayer).
+  function locate(retry = flyToMe) {
+    return new Promise(async (resolve, reject) => {
+      if (!navigator.geolocation || !window.isSecureContext) { geoHelp("unsupported"); return reject(); }
+      if (await permissionState() === "denied") { geoHelp("denied", retry); return reject(); }
+      document.body.classList.add("locating");
+      navigator.geolocation.getCurrentPosition((pos) => {
+        document.body.classList.remove("locating");
+        showMe(pos);
+        if (watchId === null) watchId = navigator.geolocation.watchPosition(showMe, () => {},
+          { enableHighAccuracy: true, maximumAge: 10000 });
+        resolve(pos);
+      }, (err) => {
+        document.body.classList.remove("locating");
+        geoHelp({ 1: "denied", 2: "unavailable", 3: "timeout" }[err.code] || "unavailable", retry);
+        reject(err);
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+    });
+  }
+
+  /* ------------------------------------------------------------------ près de moi */
   const NEAR_LABEL = $("#btn-near").innerHTML;
-  $("#btn-near").addEventListener("click", () => {
-    if (!navigator.geolocation) return alert("Géolocalisation non disponible sur cet appareil.");
+  async function nearMe() {
     $("#btn-near").innerHTML = "⏳";
-    navigator.geolocation.getCurrentPosition(async (pos) => {
-      $("#btn-near").innerHTML = NEAR_LABEL;
-      me = [pos.coords.longitude, pos.coords.latitude];
-      await dataReady;
-      const list = data.features
-        .map((f) => ({ f, d: distance(me, f.geometry.coordinates) }))
-        .sort((a, b) => a.d - b.d).slice(0, 10);
-      showPanel(`<h2>Les 10 panneaux les plus proches</h2>
-        <ul class="near">${list.map(({ f, d }) => `
-          <li data-id="${esc(f.id)}"><span>${esc(f.properties.adresse || "Panneau")}<br>
-          <span class="muted">${esc(f.properties.commune)} · ${{ ok: "vérifié", old: "à vérifier", absent: "signalé disparu" }[f.properties.etat]}</span></span>
-          <b>${fmtDist(d)}</b></li>`).join("")}</ul>
-        ${list[0] && list[0].d > 5000 ? '<p class="muted">Vous semblez loin des zones couvertes.</p>' : ""}`);
-      $("#panel-body .near").addEventListener("click", (e) => {
-        const li = e.target.closest("li[data-id]"); if (li) openPanneau(li.dataset.id, true);
-      });
-      const b = new maplibregl.LngLatBounds(me, me);
-      list.slice(0, 5).forEach(({ f }) => b.extend(f.geometry.coordinates));
-      map.fitBounds(b, { padding: 80, maxZoom: 17 });
-    }, (err) => {
-      $("#btn-near").innerHTML = NEAR_LABEL;
-      alert("Position indisponible : " + err.message);
-    }, { enableHighAccuracy: true, timeout: 15000 });
-  });
+    try { await locate(nearMe); } catch { $("#btn-near").innerHTML = NEAR_LABEL; return; }
+    $("#btn-near").innerHTML = NEAR_LABEL;
+    await dataReady;
+    const list = data.features
+      .map((f) => ({ f, d: distance(me, f.geometry.coordinates) }))
+      .sort((a, b) => a.d - b.d).slice(0, 10);
+    showPanel(`<h2>Les 10 panneaux les plus proches</h2>
+      <ul class="near">${list.map(({ f, d }) => `
+        <li data-id="${esc(f.id)}"><span>${esc(f.properties.adresse || "Panneau")}<br>
+        <span class="muted">${esc(f.properties.commune)} · ${{ ok: "vérifié", old: "à vérifier", absent: "signalé disparu" }[f.properties.etat]}</span></span>
+        <b>${fmtDist(d)}</b></li>`).join("")}</ul>
+      ${list[0] && list[0].d > 5000 ? '<p class="muted">Vous semblez loin des zones couvertes.</p>' : ""}`);
+    $("#panel-body .near").addEventListener("click", (e) => {
+      const li = e.target.closest("li[data-id]"); if (li) openPanneau(li.dataset.id, true);
+    });
+    const b = new maplibregl.LngLatBounds(me, me);
+    list.slice(0, 5).forEach(({ f }) => b.extend(f.geometry.coordinates));
+    map.fitBounds(b, { padding: 80, maxZoom: 17 });
+  }
+  $("#btn-near").addEventListener("click", nearMe);
 })();
