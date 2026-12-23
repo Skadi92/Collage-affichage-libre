@@ -1,0 +1,12 @@
+# Copié dans /root/traefik/dynamic/collage.yml
+http:
+  routers:
+    collage:
+      rule: Host(`collage.dev-skadi.com`)
+      entryPoints: [websecure]
+      service: collage
+  services:
+    collage:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8086"

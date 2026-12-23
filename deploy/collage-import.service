@@ -1,0 +1,10 @@
+[Unit]
+Description=Collage : import nocturne des panneaux d'affichage libre (OSM + open data)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/collage
+ExecStart=/usr/bin/python3 /root/collage/scripts/import.py
+TimeoutStartSec=900

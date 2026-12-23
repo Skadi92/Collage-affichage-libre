@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panneaux d'affichage libre — Hauts-de-Seine</title>
+<meta name="description" content="Carte des panneaux d'affichage libre (affichage d'opinion et associatif) des Hauts-de-Seine.">
+<meta name="theme-color" content="#1f2937">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📌</text></svg>">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>📌 Affichage libre <span class="dep">92</span></h1>
+  <span id="count" class="muted"></span>
+  <div class="actions">
+    <select id="commune" aria-label="Aller à une commune"><option value="">Toutes les communes</option></select>
+    <button id="btn-near" title="Panneaux les plus proches de moi">📍<span class="lbl"> Près de moi</span></button>
+    <button id="btn-info" title="Légende, sources, couverture">ℹ️</button>
+  </div>
+</header>
+
+<div id="map"></div>
+
+<aside id="panel" hidden>
+  <button class="close" aria-label="Fermer">×</button>
+  <div id="panel-body"></div>
+</aside>
+
+<template id="tpl-info">
+  <h2>Légende</h2>
+  <ul class="legend">
+    <li><i style="background:var(--ok)"></i> Vérifié il y a moins de 2 ans</li>
+    <li><i style="background:var(--old)"></i> Plus ancien ou date inconnue : à vérifier sur place</li>
+    <li><i class="ring"></i> Relevé officiel de la collectivité</li>
+  </ul>
+  <h2>Couverture</h2>
+  <p class="muted" id="meta-date"></p>
+  <table id="communes"><thead><tr><th>Commune</th><th>Panneaux</th></tr></thead><tbody></tbody></table>
+  <p class="muted">Une commune à 0 n'est pas forcément sans panneau : ils ne sont
+  simplement pas encore recensés. La liste officielle est fixée par arrêté
+  municipal (art. R581-2 du code de l'environnement), consultable en mairie.</p>
+  <h2>Contribuer</h2>
+  <p>Un panneau manque, a disparu ou a bougé ? Corrigez-le dans OpenStreetMap
+  (bouton « Corriger » sur chaque panneau, ou <a href="https://mapcomplete.org/advertising.html" target="_blank" rel="noopener">MapComplete</a>).
+  La carte se met à jour chaque nuit.</p>
+  <h2>Sources</h2>
+  <p class="muted">© contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) ·
+  <a href="https://data.seineouest.fr/explore/dataset/mobilier-daffichage-dopinion/" target="_blank" rel="noopener">Open data Seine Ouest</a> ·
+  Communes : geo.api.gouv.fr · Fond : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> ·
+  <a href="data/panneaux.geojson" download>Télécharger les données (GeoJSON)</a> ·
+  <a href="https://github.com/Skadi92/Collage-affichage-libre" target="_blank" rel="noopener">Code source</a></p>
+</template>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

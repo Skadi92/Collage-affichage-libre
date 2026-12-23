@@ -1,0 +1,10 @@
+[Unit]
+Description=Collage : import des panneaux chaque nuit à 4h
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+RandomizedDelaySec=20m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
