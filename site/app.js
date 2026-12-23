@@ -48,6 +48,8 @@
     p.signale_absent = !!t0.signale_absent;
     p.demandes_suppression = t0.demandes_suppression || 0;
     p.derniere_demande = t0.derniere_demande || null;
+    p.signalements = t0.signalements || 0;
+    p.dernier_signalement = t0.dernier_signalement || null;
     // Date de vérification = la plus récente entre la source et la dernière confirmation.
     p.verifie = [p.verifie_source, p.derniere_confirmation].filter(Boolean).sort().pop() || "";
     const t = p.verifie ? Date.parse(p.verifie) : NaN;
@@ -164,6 +166,7 @@
   document.addEventListener("keydown", (e) => e.key === "Escape" && closePanel());
 
   function select(id) {
+    if (!map.getSource("panneaux")) { selected = null; return; }
     if (selected) map.setFeatureState({ source: "panneaux", id: selected }, { sel: false });
     selected = id;
     if (id) map.setFeatureState({ source: "panneaux", id }, { sel: true });
@@ -190,6 +193,15 @@
   }
   const fmtDist = (m) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`);
 
+  // « il y a 3 jours (23/12/2026) »
+  function fmtRel(iso, vide = "—") {
+    if (!iso) return vide;
+    const d = new Date(iso), j = Math.floor((Date.now() - d) / 864e5);
+    const rel = j < 1 ? (Date.now() - d < 36e5 ? "il y a moins d'une heure" : "aujourd'hui")
+      : j < 2 ? "hier" : j < 31 ? `il y a ${j} jours` : j < 365 ? `il y a ${Math.round(j / 30.4)} mois`
+      : `il y a ${Math.floor(j / 365)} an${j >= 730 ? "s" : ""}`;
+    return `${rel} <span class="abs">(${d.toLocaleDateString("fr-FR")})</span>`;
+  }
   const fmtJour = (iso) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
   // Ce que ce navigateur a déjà fait (affichage seulement ; l'API fait foi pour les comptes).
@@ -240,6 +252,8 @@
       </div>
       ${p.operateur ? `<p class="muted">Gestionnaire : ${esc(p.operateur)}</p>` : ""}
       ${statutTerrain(p)}
+      <p class="muted dates">✔ Dernier check : ${fmtRel(p.derniere_confirmation, "jamais")}<br>
+        ✖ Dernier signalement : ${fmtRel(p.dernier_signalement, "aucun")}</p>
       <div class="btns">
         <a class="primary" target="_blank" rel="noopener"
            href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=walking">🧭 Itinéraire</a>
@@ -328,7 +342,9 @@
     const b = communeBounds(insee);
     if (b) map.fitBounds(b, { padding: 60, maxZoom: 16 });
   }
-  $("#commune").addEventListener("change", (e) => goCommune(e.target.value));
+  $("#commune").addEventListener("change", (e) => {
+    if (tab === "statut") renderStatut(); else goCommune(e.target.value);
+  });
 
   /* ------------------------------------------------------------------ infos */
   $("#btn-info").addEventListener("click", () => {
@@ -516,4 +532,99 @@
     map.fitBounds(b, { padding: 80, maxZoom: 17 });
   }
   $("#btn-near").addEventListener("click", nearMe);
+  /* ------------------------------------------------------------------ onglet « Statut » */
+  let tab = "carte", stFiltre = "tous";
+  const FILTRES = {
+    tous: ["Tous", () => true],
+    ok: ["✔ Vérifiés", (p) => p.etat === "ok"],
+    old: ["⚠ À vérifier", (p) => p.etat === "old"],
+    absent: ["✖ Signalés disparus", (p) => p.etat === "absent"],
+    jamais: ["Jamais checkés", (p) => !p.derniere_confirmation],
+  };
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+  function setTab(t) {
+    tab = t;
+    for (const b of document.querySelectorAll(".tabs [data-tab]")) b.setAttribute("aria-selected", b.dataset.tab === t);
+    $("#map").hidden = t !== "carte";
+    $("#statut").hidden = t !== "statut";
+    const u = new URL(location.href);
+    if (t === "statut") { u.searchParams.set("vue", "statut"); u.searchParams.delete("p"); closePanel(); }
+    else u.searchParams.delete("vue");
+    history.replaceState(null, "", u.pathname + u.search + u.hash);
+    if (t === "carte") map.resize();
+    else refreshStatut();
+  }
+  for (const b of document.querySelectorAll(".tabs [data-tab]"))
+    b.addEventListener("click", () => setTab(b.dataset.tab));
+
+  // Recharge l'état terrain (les autres militants ont pu checker entre-temps).
+  async function refreshStatut() {
+    await dataReady;
+    renderStatut();
+    try {
+      const t = await getJSON(API + "/etat");
+      for (const f of data.features) computeEtat(f.properties, t.panneaux[f.id]);
+      map.getSource("panneaux")?.setData(data);
+      stMaj = new Date();
+      renderStatut();
+    } catch { /* hors ligne : on garde l'état déjà chargé */ }
+  }
+  let stMaj = new Date();
+
+  function renderStatut() {
+    if (!data) return;
+    const q = norm($("#st-q").value).trim(), insee = $("#commune").value, tri = $("#st-tri").value;
+    const base = data.features.filter((f) => (!insee || f.properties.insee === insee)
+      && (!q || norm(`${f.properties.adresse} ${f.properties.commune} ${f.properties.detail}`).includes(q)));
+
+    $("#st-filtre").innerHTML = Object.entries(FILTRES).map(([k, [lbl, fn]]) =>
+      `<button data-f="${k}" class="${k === stFiltre ? "on" : ""}">${lbl} <span>${base.filter((f) => fn(f.properties)).length}</span></button>`).join("");
+
+    const rows = base.filter((f) => FILTRES[stFiltre][1](f.properties));
+    const key = { "check-desc": "derniere_confirmation", "check-asc": "derniere_confirmation", "sig-desc": "dernier_signalement" }[tri];
+    rows.sort((a, b) => {
+      const A = a.properties, B = b.properties;
+      if (tri === "nom") return A.commune.localeCompare(B.commune) || (A.adresse || "").localeCompare(B.adresse || "");
+      const x = A[key], y = B[key];
+      if (!x !== !y) return x ? -1 : 1;              // les « jamais » toujours à la fin
+      if (!x) return A.commune.localeCompare(B.commune);
+      return tri === "check-asc" ? x.localeCompare(y) : y.localeCompare(x);
+    });
+
+    const n30 = base.filter((f) => f.properties.derniere_confirmation
+      && Date.now() - Date.parse(f.properties.derniere_confirmation) < 30 * 864e5).length;
+    $("#st-resume").textContent = `${rows.length} panneau(x) affiché(s) · ${n30} checké(s) ces 30 derniers jours · `
+      + `actualisé à ${stMaj.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
+
+    const badge = { ok: "✔ vérifié", old: "⚠ à vérifier", absent: "✖ signalé disparu" };
+    $("#st-list").innerHTML = rows.map((f) => {
+      const p = f.properties;
+      return `<li data-id="${esc(f.id)}" tabindex="0">
+        <div class="st-nom"><b>${esc(p.adresse || (p.type === "colonne" ? "Colonne d'affichage" : "Panneau d'affichage libre"))}</b>
+          <span class="muted">${esc(p.commune)}${p.detail ? " · " + esc(p.detail) : ""}</span></div>
+        <div class="st-d"><span class="lab">✔ Dernier check</span>
+          <span class="${p.derniere_confirmation ? "" : "vide"}">${fmtRel(p.derniere_confirmation, "jamais")}</span>
+          ${p.confirmations > 1 ? `<span class="muted">${p.confirmations} checks</span>` : ""}</div>
+        <div class="st-d"><span class="lab">✖ Dernier signalement</span>
+          <span class="${p.dernier_signalement ? (p.signale_absent ? "alerte" : "") : "vide"}">${fmtRel(p.dernier_signalement, "aucun")}</span>
+          ${p.signalements > 1 ? `<span class="muted">${p.signalements} signalements</span>` : ""}</div>
+        <span class="badge ${p.etat}">${badge[p.etat]}</span>
+      </li>`;
+    }).join("") || '<li class="vide-liste">Aucun panneau ne correspond.</li>';
+  }
+
+  $("#st-filtre").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-f]"); if (b) { stFiltre = b.dataset.f; renderStatut(); }
+  });
+  $("#st-q").addEventListener("input", renderStatut);
+  $("#st-tri").addEventListener("change", renderStatut);
+  const openFromList = (e) => {
+    const li = e.target.closest("li[data-id]"); if (!li) return;
+    setTab("carte");
+    openPanneau(li.dataset.id, true);
+  };
+  $("#st-list").addEventListener("click", openFromList);
+  $("#st-list").addEventListener("keydown", (e) => e.key === "Enter" && openFromList(e));
+  if (new URLSearchParams(location.search).get("vue") === "statut") setTab("statut");
 })();

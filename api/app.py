@@ -85,6 +85,11 @@ def etat() -> dict:
             else:
                 e["demandes_suppression"] = r["n"]
                 e["derniere_demande"] = r["last"]
+        for r in c.execute("""SELECT panneau, COUNT(*) n, MAX(created) last FROM events
+                              WHERE kind='delete_request' GROUP BY panneau"""):
+            e = out.setdefault(r["panneau"], {"confirmations": 0, "derniere_confirmation": None})
+            e["signalements"] = r["n"]                 # y compris ceux rejetés en modération
+            e["dernier_signalement"] = r["last"]
     for e in out.values():
         last_d, last_c = e.get("derniere_demande"), e.get("derniere_confirmation")
         e["signale_absent"] = bool(last_d and (not last_c or last_d > last_c))

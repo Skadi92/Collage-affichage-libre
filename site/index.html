@@ -22,7 +22,27 @@
   </div>
 </header>
 
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="carte" aria-selected="true">🗺 Carte</button>
+  <button role="tab" data-tab="statut" aria-selected="false">📋 Statut des panneaux</button>
+</nav>
+
 <div id="map"></div>
+
+<section id="statut" hidden>
+  <div class="st-tools">
+    <input type="search" id="st-q" placeholder="Rechercher une adresse, une commune…" aria-label="Rechercher">
+    <select id="st-tri" aria-label="Trier">
+      <option value="check-desc">Dernier check : récent d'abord</option>
+      <option value="check-asc">Dernier check : le plus ancien d'abord</option>
+      <option value="sig-desc">Dernier signalement : récent d'abord</option>
+      <option value="nom">Commune, puis adresse</option>
+    </select>
+  </div>
+  <div class="st-chips" id="st-filtre"></div>
+  <p class="muted st-resume" id="st-resume"></p>
+  <ul class="st-list" id="st-list"></ul>
+</section>
 
 <aside id="panel" hidden>
   <button class="close" aria-label="Fermer">×</button>
