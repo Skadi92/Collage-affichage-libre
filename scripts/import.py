@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import os
 import sys
 import tempfile
@@ -214,21 +215,72 @@ def metres(a, b):
                       (a["lat"] - b["lat"]) * k)
 
 
+def precision_m(p) -> float:
+    """« ~50 m » → 50 ; 0 si position précise."""
+    m = re.search(r"\d+", str(p.get("precision") or ""))
+    return float(m.group()) if m else 0.0
+
+
+def match_one_to_one(points, candidates, radius):
+    """Appariement glouton par distance croissante, chaque point au plus une fois de chaque côté."""
+    pairs = sorted((metres(p, c), i, j) for i, p in enumerate(points) for j, c in enumerate(candidates)
+                   if metres(p, c) < radius(p))
+    used_p, used_c, out = set(), set(), []
+    for d, i, j in pairs:
+        if i not in used_p and j not in used_c:
+            used_p.add(i); used_c.add(j); out.append((i, j, d))
+    return out
+
+
+def rayon_mairie(p):
+    # Rayon de fusion = incertitude de la position (bornée), au moins 30 m.
+    return min(max(precision_m(p), DEDUP_METRES), 150)
+
+
 def merge(official, osm):
-    merged = list(official)
-    dups = 0
+    """Priorité : relevé open data précis > OSM (position précise) > liste de mairie (position déduite).
+
+    - liste de mairie ↔ open data : un panneau déjà dans l'open data n'est pas ajouté une 2e fois ;
+    - liste de mairie ↔ OSM : fusion 1 pour 1 ; le panneau garde l'identifiant et la source
+      « mairie » mais prend la position OSM, plus précise ;
+    - OSM ↔ open data : comme avant (≤ 30 m).
+    """
+    precis = [p for p in official if p["source"] != "mairie"]
+    mairie = [p for p in official if p["source"] == "mairie"]
+
+    # `alias` : identifiants absorbés par la fusion. Les retours de terrain déjà saisis sous
+    # l'un d'eux restent rattachés au panneau (l'API et la carte les prennent en compte).
+    for p in official + osm:
+        p.setdefault("alias", [])
+    deja = match_one_to_one(mairie, precis, rayon_mairie)
+    for i, j, _ in deja:
+        precis[j]["source_url"] = precis[j].get("source_url") or mairie[i]["source_url"]
+        precis[j]["alias"].append(mairie[i]["id"])
+    mairie = [p for k, p in enumerate(mairie) if k not in {i for i, _, _ in deja}]
+
+    osm_restants = []
     for o in osm:
-        twin = min(official, key=lambda p: metres(p, o), default=None)
-        # Point officiel positionné approximativement : rayon de fusion plus large.
-        rayon = 80 if twin and twin.get("precision") else DEDUP_METRES
-        if twin and metres(twin, o) < rayon:
-            dups += 1
+        twin = min(precis, key=lambda p: metres(p, o), default=None)
+        if twin and metres(twin, o) < DEDUP_METRES:
             twin["osm"] = twin["osm"] or o["osm"]
             twin["verifie"] = max(twin["verifie"], o["verifie"])
-            continue
-        merged.append(o)
-    log(f"fusion: {dups} doublons OSM/officiel retirés")
-    return merged
+            twin["alias"].append(o["id"])
+        else:
+            osm_restants.append(o)
+    dup_osm_precis = len(osm) - len(osm_restants)
+
+    pairs = match_one_to_one(mairie, osm_restants, rayon_mairie)
+    for i, j, _ in pairs:
+        m, o = mairie[i], osm_restants[j]
+        m.update(lon=o["lon"], lat=o["lat"], precision="", osm=o["osm"],
+                 verifie=max(m["verifie"], o["verifie"]))
+        m["alias"].append(o["id"])
+    pris = {j for _, j, _ in pairs}
+    osm_restants = [o for k, o in enumerate(osm_restants) if k not in pris]
+
+    log(f"fusion : {dup_osm_precis} OSM = open data, {len(deja)} mairie = open data, "
+        f"{len(pairs)} mairie = OSM (position OSM retenue)")
+    return precis + mairie + osm_restants
 
 
 def main():

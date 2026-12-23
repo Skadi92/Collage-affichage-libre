@@ -46,12 +46,12 @@ MAX_BODY = 4096
 
 
 # ------------------------------------------------------------------ référentiel des panneaux
-_ids: set[str] = set()
+_ids: dict[str, str] = {}      # identifiant (ou alias absorbé par une fusion) → identifiant actuel
 _ids_mtime = 0.0
 _ids_lock = threading.Lock()
 
 
-def known_ids() -> set[str]:
+def known_ids() -> dict[str, str]:
     global _ids, _ids_mtime
     try:
         m = DATA.stat().st_mtime
@@ -60,8 +60,12 @@ def known_ids() -> set[str]:
     if m != _ids_mtime:
         with _ids_lock:
             if m != _ids_mtime:
-                _ids = {f["id"] for f in json.loads(DATA.read_text())["features"]}
-                _ids_mtime = m
+                ids = {}
+                for f in json.loads(DATA.read_text())["features"]:
+                    for a in f["properties"].get("alias") or []:
+                        ids[a] = f["id"]
+                    ids[f["id"]] = f["id"]
+                _ids, _ids_mtime = ids, m
     return _ids
 
 
@@ -71,6 +75,31 @@ _cache_lock = threading.Lock()
 
 
 def etat() -> dict:
+    """État par panneau. Les retours saisis sous un ancien identifiant (alias) sont regroupés."""
+    canon = known_ids()
+    raw = _etat_brut()
+    out: dict[str, dict] = {}
+    for pid, e in raw.items():
+        cid = canon.get(pid, pid)
+        if cid not in out:
+            out[cid] = e
+            continue
+        o = out[cid]
+        o["confirmations"] = o.get("confirmations", 0) + e.get("confirmations", 0)
+        for k in ("derniere_confirmation", "derniere_demande", "dernier_signalement"):
+            o[k] = max(filter(None, [o.get(k), e.get(k)]), default=None)
+        for k in ("demandes_suppression", "signalements"):
+            o[k] = o.get(k, 0) + e.get(k, 0)
+        o["supprime"] = o.get("supprime") or e.get("supprime")
+    for e in out.values():
+        last_d, last_c = e.get("derniere_demande"), e.get("derniere_confirmation")
+        e["signale_absent"] = bool(last_d and (not last_c or last_d > last_c))
+        if not e.get("supprime"):
+            e.pop("supprime", None)
+    return out
+
+
+def _etat_brut() -> dict:
     out: dict[str, dict] = {}
     with connect() as c:
         for r in c.execute("""SELECT panneau, COUNT(*) n, MAX(created) last FROM events
@@ -90,10 +119,7 @@ def etat() -> dict:
             e = out.setdefault(r["panneau"], {"confirmations": 0, "derniere_confirmation": None})
             e["signalements"] = r["n"]                 # y compris ceux rejetés en modération
             e["dernier_signalement"] = r["last"]
-    for e in out.values():
-        last_d, last_c = e.get("derniere_demande"), e.get("derniere_confirmation")
-        e["signale_absent"] = bool(last_d and (not last_c or last_d > last_c))
-    return out
+            return out
 
 
 def etat_json() -> bytes:
@@ -106,7 +132,8 @@ def etat_json() -> bytes:
 
 
 def record(user, panneau: str, kind: str, ip_h: str, raison=None, commentaire=None) -> dict:
-    if panneau not in known_ids():
+    panneau = known_ids().get(panneau)
+    if not panneau:
         raise Err(404, "panneau inconnu")
     with connect() as c:
         n = c.execute("SELECT COUNT(*) FROM events WHERE user_id=? AND created>?",
@@ -182,7 +209,7 @@ class Handler(BaseHTTPRequestHandler):
                 to, h = auth.verifier(tok)
                 return self.redirect(to, h)
             if u.path == "/api/health":
-                return self.reply(200, {"ok": True, "panneaux": len(known_ids()), "smtp": mailer.configured})
+                return self.reply(200, {"ok": True, "panneaux": len(set(known_ids().values())), "smtp": mailer.configured})
         except Err as e:
             return self.fail(e)
         self.reply(404, {"erreur": "introuvable"})
