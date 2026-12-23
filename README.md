@@ -19,7 +19,7 @@ perdre les retours de terrain. Les arrêtés anciens des communes déjà couvert
 Seine Ouest (Meudon 2009, Chaville 2016, Sèvres 2016, Ville-d'Avray 2018, Montrouge 2012) ne
 sont pas importés : ils doublonnaient l'inventaire plus récent.
 
-Les points OSM à moins de 30 m d'un point officiel sont fusionnés.
+Les points OSM à moins de 50 m d'un point open data sont fusionnés.
 Pour corriger la carte, on corrige **OpenStreetMap** (par ex. avec
 [MapComplete](https://mapcomplete.org/advertising.html)) : l'import nocturne reprend les changements.
 
