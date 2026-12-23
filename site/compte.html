@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Mon compte — Affichage libre 92</title>
+<meta name="theme-color" content="#1f2937">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📌</text></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="page-compte">
+<header>
+  <h1><a href="./" class="home">📌 Affichage libre <span class="dep">92</span></a></h1>
+  <div class="actions"><a class="btn" href="./" id="retour">← Carte</a></div>
+</header>
+
+<main class="auth">
+  <div id="notice" class="notice" hidden></div>
+
+  <!-- Connexion -->
+  <section data-vue="connexion" hidden>
+    <h2>Se connecter</h2>
+    <p class="muted">Un compte permet de confirmer qu'un panneau est toujours là ou de signaler sa disparition.</p>
+    <form data-form="connexion">
+      <label>Adresse mail <input type="email" name="email" autocomplete="username" required></label>
+      <label>Mot de passe <input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit" class="primary">Se connecter</button>
+    </form>
+    <p class="liens"><a href="#oubli">Mot de passe oublié ?</a> · <a href="#inscription">Créer un compte</a></p>
+  </section>
+
+  <!-- Inscription -->
+  <section data-vue="inscription" hidden>
+    <h2>Créer un compte</h2>
+    <form data-form="inscription">
+      <label>Adresse mail <input type="email" name="email" autocomplete="email" required></label>
+      <label>Mot de passe <span class="muted">(10 caractères minimum)</span>
+        <input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+      <label>Confirmer le mot de passe
+        <input type="password" name="password2" autocomplete="new-password" minlength="10" required></label>
+      <label class="check"><input type="checkbox" name="cgu" required>
+        J'ai lu <a href="#donnees">l'information sur mes données</a>.</label>
+      <button type="submit" class="primary">Créer mon compte</button>
+    </form>
+    <p class="liens">Déjà un compte ? <a href="#connexion">Se connecter</a></p>
+  </section>
+
+  <!-- Mot de passe oublié -->
+  <section data-vue="oubli" hidden>
+    <h2>Mot de passe oublié</h2>
+    <p class="muted">Indiquez votre adresse : vous recevrez un lien pour choisir un nouveau mot de passe (valable 1 heure).</p>
+    <form data-form="oubli">
+      <label>Adresse mail <input type="email" name="email" autocomplete="email" required></label>
+      <button type="submit" class="primary">Envoyer le lien</button>
+    </form>
+    <p class="liens"><a href="#connexion">Retour à la connexion</a></p>
+  </section>
+
+  <!-- Nouveau mot de passe (lien du mail) -->
+  <section data-vue="reinitialiser" hidden>
+    <h2>Nouveau mot de passe</h2>
+    <form data-form="reinitialiser">
+      <label>Nouveau mot de passe <span class="muted">(10 caractères minimum)</span>
+        <input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+      <label>Confirmer
+        <input type="password" name="password2" autocomplete="new-password" minlength="10" required></label>
+      <button type="submit" class="primary">Enregistrer</button>
+    </form>
+  </section>
+
+  <!-- Connecté -->
+  <section data-vue="compte" hidden>
+    <h2>Mon compte</h2>
+    <p>Connecté avec <b id="moi-email"></b></p>
+    <p class="muted" id="moi-stats"></p>
+    <p><a class="btn primary" href="./" id="continuer">Aller à la carte</a></p>
+    <button type="button" id="deconnexion">Se déconnecter</button>
+
+    <details>
+      <summary>Changer de mot de passe</summary>
+      <form data-form="mot-de-passe">
+        <label>Mot de passe actuel <input type="password" name="actuel" autocomplete="current-password" required></label>
+        <label>Nouveau mot de passe <input type="password" name="nouveau" autocomplete="new-password" minlength="10" required></label>
+        <button type="submit">Changer</button>
+      </form>
+    </details>
+    <details>
+      <summary>Supprimer mon compte</summary>
+      <p class="muted">Votre adresse et votre mot de passe sont effacés. Vos confirmations et
+      signalements restent sur la carte, sans lien avec vous.</p>
+      <form data-form="supprimer">
+        <label>Mot de passe <input type="password" name="password" autocomplete="current-password" required></label>
+        <button type="submit" class="danger">Supprimer définitivement</button>
+      </form>
+    </details>
+  </section>
+
+  <!-- Données personnelles -->
+  <section data-vue="donnees" hidden>
+    <h2>Vos données</h2>
+    <ul>
+      <li><b>Ce qui est conservé</b> : votre adresse mail, une empreinte chiffrée (scrypt) de votre
+      mot de passe, et la liste de vos confirmations et signalements de panneaux.</li>
+      <li><b>Pourquoi</b> : éviter les abus (faux signalements) et vous permettre de retrouver votre compte.</li>
+      <li><b>Qui le voit</b> : personne d'autre que l'administrateur du site. Les autres
+      utilisateurs ne voient que des totaux (« confirmé le… »), jamais qui a confirmé.</li>
+      <li>Une empreinte de votre adresse IP est gardée 30 jours au plus, contre les abus.</li>
+      <li>Aucun cookie publicitaire ni outil de mesure d'audience. Un seul cookie : la session.</li>
+      <li>Vous pouvez supprimer votre compte à tout moment depuis cette page.</li>
+    </ul>
+    <p class="liens"><a href="#inscription">Retour</a></p>
+  </section>
+</main>
+
+<script src="compte.js"></script>
+</body>
+</html>

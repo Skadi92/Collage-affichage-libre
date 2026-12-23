@@ -12,11 +12,16 @@ services:
 
   api:
     image: python:3.13-alpine
-    command: ["python", "-u", "/app/server.py"]
+    command: ["python", "-u", "/app/app.py"]
     working_dir: /app
+    env_file:
+      - path: .env                     # SMTP (mot de passe) — hors git, voir deploy/env.example
+        required: false
     environment:
       DB_PATH: /state/collage.db
       DATA_PATH: /data/panneaux.geojson
+      PUBLIC_URL: https://collage.dev-skadi.com
+      PYTHONDONTWRITEBYTECODE: "1"
     volumes:
       - ./api:/app:ro
       - ./state:/state                 # base SQLite (confirmations, demandes) — hors git

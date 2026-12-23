@@ -6,6 +6,8 @@
   python3 scripts/moderation.py rejeter <id>    garde le panneau (demande infondée)
   python3 scripts/moderation.py restaurer <id> remet sur la carte un panneau supprimé
   python3 scripts/moderation.py stats
+  python3 scripts/moderation.py comptes             liste des comptes
+  python3 scripts/moderation.py lien-reset <email>  lien de réinitialisation (si les mails n'arrivent pas)
 
 <id> = identifiant du panneau (ex. osm:node/6652984052). La décision s'applique à
 toutes les demandes en attente pour ce panneau.
@@ -60,6 +62,11 @@ def lister():
         lon, lat = f["geometry"]["coordinates"] if f else (None, None)
         print(f"\n● {r['panneau']}  —  {p.get('commune', '?')}  {p.get('adresse', '')}")
         print(f"  {r['n']} demande(s), du {r['first'][:10]} au {r['last'][:10]} · raisons : {r['raisons']}")
+        with db() as c2:
+            qui = [x[0] or "(compte supprimé)" for x in c2.execute(
+                """SELECT DISTINCT u.email FROM events e LEFT JOIN users u ON u.id=e.user_id
+                   WHERE e.panneau=? AND e.kind='delete_request' AND e.status='open'""", (r["panneau"],))]
+        print(f"  par : {', '.join(qui)}")
         if r["coms"]:
             print(f"  commentaires : {r['coms']}")
         if r["conf_apres"]:
@@ -93,8 +100,38 @@ def restaurer(pid):
     print(f"{pid} remis sur la carte." if n else f"{pid} n'était pas supprimé.")
 
 
+def comptes():
+    with db() as c:
+        for r in c.execute("""SELECT u.email, u.created, u.verified, u.last_login,
+                                (SELECT COUNT(*) FROM events e WHERE e.user_id=u.id) n
+                              FROM users u ORDER BY u.created"""):
+            print(f"{r['email']:40} inscrit {r['created'][:10]}  "
+                  f"{'confirmé' if r['verified'] else 'NON confirmé':12} "
+                  f"dernière connexion {(r['last_login'] or '-')[:10]}  {r['n']} action(s)")
+
+
+def lien_reset(email):
+    import hashlib, secrets
+    from datetime import timedelta
+    with db() as c:
+        u = c.execute("SELECT id FROM users WHERE email=?", (email.strip().lower(),)).fetchone()
+        if not u:
+            sys.exit("Aucun compte avec cette adresse.")
+        tok = secrets.token_urlsafe(32)
+        t = datetime.now(timezone.utc)
+        c.execute("UPDATE tokens SET used=? WHERE user_id=? AND kind='reset' AND used IS NULL",
+                  (t.isoformat(timespec="seconds"), u["id"]))
+        c.execute("INSERT INTO tokens (token_hash, user_id, kind, created, expires) VALUES (?,?,?,?,?)",
+                  (hashlib.sha256(tok.encode()).hexdigest(), u["id"], "reset",
+                   t.isoformat(timespec="seconds"), (t + timedelta(hours=24)).isoformat(timespec="seconds")))
+    print("Lien valable 24 h, à transmettre à la personne (il active aussi le compte) :")
+    print(f"https://collage.dev-skadi.com/compte.html?reset={tok}")
+
+
 def stats():
     with db() as c:
+        u = c.execute("SELECT COUNT(*), COUNT(verified) FROM users").fetchone()
+        print(f"comptes : {u[0]} ({u[1]} confirmés)")
         for r in c.execute("""SELECT kind, status, COUNT(*) n, COUNT(DISTINCT panneau) p
                               FROM events GROUP BY kind, status"""):
             print(f"{r['kind']:15} {r['status']:9} {r['n']:5} événements sur {r['p']} panneaux")
@@ -110,6 +147,10 @@ if __name__ == "__main__":
         decider(a[1], "rejected")
     elif a[0] in ("restaurer", "restore") and len(a) == 2:
         restaurer(a[1])
+    elif a[0] == "comptes":
+        comptes()
+    elif a[0] == "lien-reset" and len(a) == 2:
+        lien_reset(a[1])
     elif a[0] == "stats":
         stats()
     else:

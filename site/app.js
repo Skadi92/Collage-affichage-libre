@@ -65,6 +65,22 @@
     .then((r) => { if (!r.ok) throw new Error(`${u} : ${r.status}`); return r.json(); });
   // L'API peut être indisponible : la carte reste utilisable sans l'état terrain.
   const terrainReady = getJSON(API + "/etat").catch((e) => { console.warn(e); return null; });
+  // Compte : la carte reste publique, les actions de terrain demandent d'être connecté.
+  let user = null;
+  const userReady = fetch("api/auth/moi", { credentials: "same-origin", cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    .then((u) => {
+      user = u;
+      const b = $("#btn-compte");
+      b.classList.toggle("on", !!u);
+      b.title = u ? `Connecté : ${u.email}` : "Se connecter / créer un compte";
+      b.querySelector(".lbl").textContent = u ? " Mon compte" : " Connexion";
+      return u;
+    });
+  const loginUrl = () => "compte.html?next=" + encodeURIComponent(location.pathname + location.search);
+  const goLogin = () => { location.href = loginUrl(); };
+  $("#btn-compte").addEventListener("click", (e) => { e.preventDefault(); location.href = user ? "compte.html" : loginUrl(); });
+
   const dataReady = Promise.all([getJSON(DATA_URL), terrainReady])
     .then(([gj, terrain]) => (data = enrich(gj, terrain)));
 
@@ -120,6 +136,7 @@
     }
 
     fillCommunes();
+    await userReady;
     const q = new URLSearchParams(location.search).get("p");
     if (q && byId.has(q)) openPanneau(q, true);
   });
@@ -168,12 +185,18 @@
   const fmtJour = (iso) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
   // Ce que ce navigateur a déjà fait (affichage seulement ; l'API fait foi pour les comptes).
-  const mine = JSON.parse(localStorage.getItem("collage.actions") || "{}");
+  // Rangé par compte : un téléphone peut être partagé entre militants.
+  const mineKey = () => "collage.actions." + (user ? user.email : "");
+  const mine = () => JSON.parse(localStorage.getItem(mineKey()) || "{}");
   const remember = (id, kind) => {
-    mine[id] = { ...(mine[id] || {}), [kind]: new Date().toISOString() };
-    localStorage.setItem("collage.actions", JSON.stringify(mine));
+    const m = mine();
+    m[id] = { ...(m[id] || {}), [kind]: new Date().toISOString() };
+    localStorage.setItem(mineKey(), JSON.stringify(m));
   };
-  const recent = (id, kind) => mine[id]?.[kind] && Date.now() - Date.parse(mine[id][kind]) < 12 * 3600e3;
+  const recent = (id, kind) => {
+    const t = user && mine()[id]?.[kind];
+    return t && Date.now() - Date.parse(t) < 12 * 3600e3;
+  };
 
   function statutTerrain(p) {
     if (p.signale_absent)
@@ -227,18 +250,22 @@
         <div class="row"><button type="button" class="cancel">Annuler</button>
           <button type="submit" class="send">Envoyer la demande</button></div>
       </form>
+      ${user ? "" : `<p class="login-hint muted">🔒 <a href="${esc(loginUrl())}">Connectez-vous</a>
+        (ou créez un compte) pour confirmer ou signaler ce panneau.</p>`}
       <p class="msg" hidden></p>`);
 
     const body = $("#panel-body"), form = body.querySelector("form.signal"), msg = body.querySelector(".msg");
     const say = (t, err) => { msg.hidden = false; msg.textContent = t; msg.className = "msg" + (err ? " err" : ""); };
 
     body.querySelector('[data-act="confirm"]').addEventListener("click", async (e) => {
+      if (!user) return goLogin();
       e.target.disabled = true;
       const r = await send(id, "confirmer");
       if (r) { remember(id, "confirm"); openPanneau(id); }
       else e.target.disabled = false;
     });
     body.querySelector('[data-act="delete"]').addEventListener("click", () => {
+      if (!user) return goLogin();
       form.hidden = false; form.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
     form.querySelector(".cancel").addEventListener("click", () => (form.hidden = true));
@@ -257,6 +284,7 @@
           method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
         });
         const j = await res.json().catch(() => ({}));
+        if (res.status === 401) { goLogin(); return null; }
         if (!res.ok) { say(j.erreur ? `Échec : ${j.erreur}` : `Échec (${res.status})`, true); return null; }
         const pp = byId.get(pid).properties;
         computeEtat(pp, j.etat);

@@ -45,15 +45,32 @@ Autres départements : `DEPARTEMENTS=92,93 python3 scripts/import.py`.
 
 Chaque fiche propose **« Il est bien là »** (le panneau passe en vert, date de vérification
 = aujourd'hui) et **« Il n'est plus là »** (demande de suppression : le panneau est grisé, puis
-retiré après modération). L'API (`api/server.py`, Python stdlib + SQLite dans `state/`)
-compte une action par personne, par panneau et par 12 h. Seul un hachage salé de l'IP est
-conservé, et il est effacé au bout de 30 jours.
+retiré après modération). Ces deux actions demandent d'être **connecté** ; la carte reste
+publique. Une action compte une fois par compte, par panneau et par 12 h.
+
+## Comptes
+
+`site/compte.html` : inscription (mail + mot de passe, adresse confirmée par un lien reçu par
+mail), connexion, mot de passe oublié (lien valable 1 h), changement de mot de passe,
+suppression du compte. API : `api/app.py` (HTTP), `api/auth.py`, `api/db.py` (SQLite dans
+`state/`), `api/mailer.py` — Python stdlib, aucune dépendance.
+
+- mots de passe : scrypt ; session : cookie HttpOnly/Secure/SameSite=Lax, jeton haché en base ;
+- aucune réponse ne révèle si une adresse a un compte ;
+- limitation de débit : 8 échecs de connexion / 15 min par adresse, 20 par IP ;
+- empreinte d'IP salée effacée après 30 jours ; un compte supprimé anonymise ses retours.
+
+**Mails** : configurer le SMTP dans `.env` (modèle : `deploy/env.example`, `chmod 600`), puis
+`docker compose up -d api`. Sans SMTP, les mails sont écrits dans `docker compose logs api`.
+Test de bout en bout : `bash scripts/test_auth.sh` (crée puis supprime un compte de test).
 
 ```sh
-python3 scripts/moderation.py                    # demandes en attente
+python3 scripts/moderation.py                    # demandes en attente (avec qui les a faites)
 python3 scripts/moderation.py approuver <id>     # retire le panneau de la carte
 python3 scripts/moderation.py rejeter <id>       # le garde
 python3 scripts/moderation.py restaurer <id>     # annule une suppression
+python3 scripts/moderation.py comptes            # liste des comptes
+python3 scripts/moderation.py lien-reset <mail>  # lien de réinitialisation à transmettre à la main
 ```
 
 Données : © contributeurs OpenStreetMap (ODbL), Seine Ouest (open data).

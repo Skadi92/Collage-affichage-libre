@@ -2,4 +2,6 @@
 site/data/
 # Base de l'API (données de terrain, IP hachées)
 state/
+# Secrets (SMTP)
+.env
 __pycache__/
