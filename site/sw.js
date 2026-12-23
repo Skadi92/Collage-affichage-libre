@@ -8,7 +8,7 @@
  *
  * Changer VERSION à chaque modification de la coquille.
  */
-const VERSION = "2026-12-23-1";
+const VERSION = "2026-12-23-2";
 const SHELL = `collage-shell-${VERSION}`;
 const DATA = "collage-data";
 const TILES = "collage-tiles";
