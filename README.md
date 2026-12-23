@@ -23,6 +23,15 @@ Les points OSM à moins de 50 m d'un point open data sont fusionnés.
 Pour corriger la carte, on corrige **OpenStreetMap** (par ex. avec
 [MapComplete](https://mapcomplete.org/advertising.html)) : l'import nocturne reprend les changements.
 
+## Application (PWA)
+
+Le site s'installe comme une application : sur iPhone, Safari → Partager → « Sur l'écran
+d'accueil » ; sur Android, bouton « Installer ». `site/manifest.webmanifest` (icônes générées par
+`scripts/icons.py`), `site/sw.js` (cache hors ligne : coquille, panneaux, état terrain, tuiles
+déjà vues ; jamais l'API des comptes), `site/pwa.js` (bandeau d'installation, mise à jour,
+indicateur hors ligne). **Incrémenter `VERSION` dans `sw.js`** à chaque modification des
+fichiers du site pour que les applications installées proposent la mise à jour.
+
 ## Identifiants stables
 
 Chaque panneau a un `id` : `so:<code mobilier>` (Seine Ouest) ou `osm:<type>/<id>`.

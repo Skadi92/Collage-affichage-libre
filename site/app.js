@@ -629,4 +629,9 @@
   $("#st-list").addEventListener("click", openFromList);
   $("#st-list").addEventListener("keydown", (e) => e.key === "Enter" && openFromList(e));
   if (new URLSearchParams(location.search).get("vue") === "statut") setTab("statut");
+  // Raccourci de l'icône de l'application (appui long) : « Panneaux près de moi ».
+  if (new URLSearchParams(location.search).get("action") === "pres") {
+    history.replaceState(null, "", location.pathname + location.hash);
+    nearMe();
+  }
 })();

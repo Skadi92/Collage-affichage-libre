@@ -107,6 +107,25 @@ select { max-width: 13rem; }
 }
 .dates { margin: .4rem 0; line-height: 1.5; }
 
+/* ---- application installée (PWA) ---- */
+.pwa-toast { position: fixed; z-index: 50; left: 50%; transform: translateX(-50%);
+  bottom: max(1rem, env(safe-area-inset-bottom)); width: min(28rem, calc(100% - 1.5rem));
+  background: #111827; color: #f9fafb; border-radius: 12px; padding: .75rem .9rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,.35); display: flex; gap: .7rem; align-items: center;
+  font-size: .9rem; line-height: 1.4; animation: toast-in .25s ease-out; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+.pwa-msg { flex: 1; }
+.pwa-act { display: flex; flex-direction: column; gap: .35rem; }
+.pwa-act button { background: #374151; padding: .4rem .7rem; font-size: .85rem; white-space: nowrap; }
+.pwa-act button.primary { background: #22c55e; color: #052e16; font-weight: 600; }
+.ios-share { display: inline-flex; vertical-align: -3px; color: #60a5fa; }
+/* hors ligne : bandeau discret sous l'en-tête */
+.offline header { box-shadow: inset 0 -3px 0 #f59e0b; }
+.offline .act.confirm, .offline .act.delete { opacity: .5; }
+/* installée : pas de sélection de texte ni de « tap highlight » sur les boutons, comme une app */
+.standalone button, .standalone .tabs { -webkit-user-select: none; user-select: none; }
+* { -webkit-tap-highlight-color: transparent; }
+
 #panel {
   position: absolute; z-index: 3; background: #fff; color: #111;
   box-shadow: 0 6px 30px rgba(0,0,0,.25); overflow: auto;

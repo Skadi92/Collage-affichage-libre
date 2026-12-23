@@ -1,0 +1,23 @@
+{
+  "name": "Affichage libre 92",
+  "short_name": "Collage 92",
+  "description": "Carte des panneaux d'affichage libre des Hauts-de-Seine : trouver, confirmer, signaler.",
+  "lang": "fr",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f2937",
+  "theme_color": "#1f2937",
+  "categories": ["navigation", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Panneaux près de moi", "short_name": "Près de moi", "url": "/?action=pres", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Statut des panneaux", "short_name": "Statut", "url": "/?vue=statut", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
