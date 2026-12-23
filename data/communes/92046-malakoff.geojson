@@ -1,0 +1,388 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "commune": "Malakoff",
+  "insee": "92046",
+  "source": "Panneaux d'affichage libre (liste numérotée, 22 panneaux, type associatif / partis & syndicats)",
+  "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf",
+  "source_date": "2018-08",
+  "consulte": "2026-12-23",
+  "methode": "web_search « Malakoff affichage libre panneaux emplacements », « arrêté affichage libre Malakoff », « site:malakoff.fr affichage libre ». Liste PDF officielle (mise à jour août 2018, aucune version plus récente trouvée). Chaque emplacement géolocalisé par carrefours/équipements OSM (une requête Overpass globale sur la zone, calcul local du point le plus proche) puis vérifié par géocodage inverse BAN (citycode 92046)."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ville:92046:angle-jules-guesde-voie-d-issy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.281059,
+     48.812002
+    ]
+   },
+   "properties": {
+    "adresse": "Angle Jules Guesde / Voie d'Issy",
+    "detail": "n°1 – associatif",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:place-du-colonel-fabien-entre-general-malleret-e",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.281155,
+     48.811668
+    ]
+   },
+   "properties": {
+    "adresse": "Place du Colonel-Fabien entre Général Malleret et Boulevard Colonel-Fabien",
+    "detail": "n°2 – partis & syndicats",
+    "precision": "~60 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:angle-louis-girard-jules-vedrines",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.283366,
+     48.810381
+    ]
+   },
+   "properties": {
+    "adresse": "Angle Louis-Girard / Jules-Védrines",
+    "detail": "n°3 – partis & syndicats",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:boulevard-henri-barbusse-entre-albert-samain-et-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.297,
+     48.814162
+    ]
+   },
+   "properties": {
+    "adresse": "Boulevard Henri-Barbusse entre Albert-Samain et Paul-Valéry",
+    "detail": "n°4 – associatif",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:rond-point-barbusse-entre-sentier-des-nouzeaux-e",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.287676,
+     48.814414
+    ]
+   },
+   "properties": {
+    "adresse": "Rond-point Barbusse entre Sentier des Nouzeaux et Boulevard de Stalingrad",
+    "detail": "n°5 – partis & syndicats",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:boulevard-de-stalingrad-a-droite-de-l-entree-du-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.289134,
+     48.813828
+    ]
+   },
+   "properties": {
+    "adresse": "Boulevard de Stalingrad, à droite de l'entrée du stade Cerdan",
+    "detail": "n°6 – associatif",
+    "precision": "~100 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:rue-avaulee-face-a-l-allee-marie-jeanne",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.289432,
+     48.815208
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Avaulée face à l'allée Marie-Jeanne",
+    "detail": "n°7 – partis & syndicats",
+    "precision": "~40 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:rue-nicomedes-pascual-entre-paul-vaillant-coutur",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.298242,
+     48.812627
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Nicomédès-Pascual entre Paul-Vaillant Couturier et Boulevard Camélinat",
+    "detail": "n°8 – associatif",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:mail-maurice-thorez-devant-gymnase-rene-rousseau",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.299779,
+     48.818146
+    ]
+   },
+   "properties": {
+    "adresse": "Mail Maurice-Thorez devant Gymnase René-Rousseau",
+    "detail": "n°9 – associatif",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:avenue-augustin-dumont-mail-maurice-thorez-allee",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.300402,
+     48.818838
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue Augustin Dumont Mail Maurice Thorez Allée vers Gymnase Rousseau",
+    "detail": "n°10 – partis & syndicats",
+    "precision": "~60 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:square-marc-lanvin-cote-avenue-jules-ferry",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.298251,
+     48.819597
+    ]
+   },
+   "properties": {
+    "adresse": "Square Marc Lanvin coté avenue Jules-Ferry",
+    "detail": "n°11 – associatif",
+    "precision": "~80 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:rue-raymond-fassin-le-long-du-theatre-71",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.301408,
+     48.821392
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Raymond-Fassin le long du théâtre 71",
+    "detail": "n°12 – associatif",
+    "precision": "~60 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:angle-ernest-renan-et-boulevard-adolphe-pinard",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.304004,
+     48.824601
+    ]
+   },
+   "properties": {
+    "adresse": "Angle Ernest Renan et Boulevard Adolphe Pinard",
+    "detail": "n°13 – associatif",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:avenue-du-marechal-leclerc-entree-ecole-cogniot",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.309009,
+     48.820273
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue du Maréchal Leclerc entrée école Cogniot",
+    "detail": "n°14 – associatif",
+    "precision": "~80 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:avenue-jules-ferry-face-au-stade-lenine-devant-l",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.29898,
+     48.820281
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue Jules Ferry face au stade Lénine devant l'école Jean-Jaurès",
+    "detail": "n°15 – partis & syndicats",
+    "precision": "~60 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:rue-jean-jacques-rousseau-cite-maurice-thorez",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.29931,
+     48.818862
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Jean-Jacques-Rousseau cité Maurice Thorez",
+    "detail": "n°16 – associatif",
+    "precision": "~120 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:rond-point-youri-gagarine-entre-19-mars-1962-et-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.293774,
+     48.812181
+    ]
+   },
+   "properties": {
+    "adresse": "Rond-point Youri Gagarine entre 19-Mars-1962 et Rue Hoche",
+    "detail": "n°17 – partis & syndicats",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:rue-gallieni-entre-impasse-carnot-et-supermarche",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.300734,
+     48.815708
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Gallieni entre Impasse Carnot et Supermarché Vival",
+    "detail": "n°18 – partis & syndicats",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:rue-guy-moquet-face-au-metro-etienne-dolet",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.297572,
+     48.815052
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Guy-Moquet face au métro Etienne-Dolet",
+    "detail": "n°19 – associatif",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:angle-avenue-pierre-larousse-et-boulevard-adolph",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.302119,
+     48.824929
+    ]
+   },
+   "properties": {
+    "adresse": "Angle Avenue Pierre-Larousse et boulevard Adolphe Pinard",
+    "detail": "n°20 – partis & syndicats",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:angle-rue-chauvelot-rue-gambetta",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.307889,
+     48.822725
+    ]
+   },
+   "properties": {
+    "adresse": "Angle Rue Chauvelot / Rue Gambetta",
+    "detail": "n°21 – partis & syndicats",
+    "precision": "~50 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92046:avenue-arblade-cote-gare-s-n-c-f",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.292364,
+     48.818306
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue Arblade coté gare S.N.C.F",
+    "detail": "n°22 – partis & syndicats",
+    "precision": "~80 m",
+    "source_url": "https://www.malakoff.fr/fileadmin/www.malakoff.fr/MEDIA/pdf/5_Bouger_sortir_pdf/Associations/affichage_libre_liste.pdf"
+   }
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "commune": "Garches",
+  "insee": "92033",
+  "source": "Ville de Garches – Panneaux d'affichage libre",
+  "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/",
+  "source_date": "consulté 2026-12-23",
+  "consulte": "2026-12-23",
+  "methode": "Page mairie garches.fr/votre-mairie/panneaux-daffichage-libre (13 emplacements). Pas d'arrêté trouvé en ligne ; open data départemental « panneaux d'affichage » (municipal) non utilisé."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ville:92033:164-boulevard-du-general-de-gaulle",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.187026,
+     48.838792
+    ]
+   },
+   "properties": {
+    "adresse": "164 boulevard du général de Gaulle",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:avenue-du-marechal-foch-sur-les-grilles-de-l-hot",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1866,
+     48.843
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue du Maréchal Foch (sur les grilles de l'hôtel de Ville)",
+    "detail": "Grilles de l'hôtel de ville côté avenue (OSM : « Avenue Foch »)",
+    "precision": "~80 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:angle-de-l-avenue-joffre-et-de-la-rue-de-villene",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.18574,
+     48.839979
+    ]
+   },
+   "properties": {
+    "adresse": "Angle de l'avenue Joffre et de la rue de Villeneuve",
+    "detail": "",
+    "precision": "~50 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:16-rue-de-suresnes",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.181272,
+     48.845233
+    ]
+   },
+   "properties": {
+    "adresse": "16 rue de Suresnes",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:61-rue-de-suresnes",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1939,
+     48.84714
+    ]
+   },
+   "properties": {
+    "adresse": "61 rue de Suresnes",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:24-grande-rue",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.194788,
+     48.843116
+    ]
+   },
+   "properties": {
+    "adresse": "24 grande rue",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:a-l-ecole-ramon",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.196894,
+     48.852082
+    ]
+   },
+   "properties": {
+    "adresse": "À l'école Ramon",
+    "detail": "École Gaston Ramon, 66 rue du Docteur Debat",
+    "precision": "~50 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:a-l-angle-de-la-grande-rue-et-de-la-rue-frederic",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.18948,
+     48.843964
+    ]
+   },
+   "properties": {
+    "adresse": "À l'angle de la grande rue et de la rue Frédéric Clément",
+    "detail": "",
+    "precision": "~50 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:a-l-angle-de-l-avenue-brezin-et-de-l-allee-de-la",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.172029,
+     48.841689
+    ]
+   },
+   "properties": {
+    "adresse": "À l'angle de l'avenue Brezin et de l'allée de la marche",
+    "detail": "",
+    "precision": "~50 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:a-l-angle-de-la-rue-marie-curie-et-de-la-rue-du-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.192242,
+     48.851276
+    ]
+   },
+   "properties": {
+    "adresse": "À l'angle de la rue Marie Curie et de la rue du 19 janvier",
+    "detail": "",
+    "precision": "~50 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:a-l-angle-de-la-rue-du-19-janvier-et-de-la-rue-d",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.185295,
+     48.850504
+    ]
+   },
+   "properties": {
+    "adresse": "À l'angle de la rue du 19 janvier et de la rue des Bures",
+    "detail": "",
+    "precision": "~50 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:a-l-angle-de-la-rue-de-la-porte-jaune-et-de-la-r",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.205468,
+     48.851824
+    ]
+   },
+   "properties": {
+    "adresse": "À l'angle de la rue de la porte jaune et de la rue de Buzenval",
+    "detail": "",
+    "precision": "~50 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92033:a-l-angle-de-la-rue-de-buzenval-et-de-la-rue-des",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1978,
+     48.85463
+    ]
+   },
+   "properties": {
+    "adresse": "À l'angle de la rue de Buzenval et de la rue des Suisses",
+    "detail": "Près du rond-point des Suisses (lui-même sur Saint-Cloud)",
+    "precision": "~50 m",
+    "source_url": "https://garches.fr/votre-mairie/panneaux-daffichage-libre/"
+   }
+  }
+ ]
+}

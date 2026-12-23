@@ -1,0 +1,218 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "commune": "Clamart",
+  "insee": "92023",
+  "source": "AFFICHAGE LIBRE | Ville de Clamart (liste + carte de 12 emplacements)",
+  "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre",
+  "source_date": "",
+  "consulte": "2026-12-23",
+  "methode": "Page officielle trouvée via web_search « Clamart affichage libre panneaux emplacements » ; la page annonce « 12 emplacements » et en liste 12 avec une carte. Coordonnées lues dans les marqueurs de la carte (attributs data-lat/data-lon du HTML) et contrôlées par géocodage inverse BAN (toutes en 92023) et BAN direct pour les 3 adresses numérotées (écarts < 15 m)."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ville:92023:avenue-du-general-de-gaulle-a-l-angle-de-la-rue-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.231174,
+     48.77722
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue du Général De Gaulle à l'angle de la rue du Commandant Duval",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92023:rue-de-la-porte-de-trivaux-a-l-angle-de-la-route",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.238121,
+     48.784756
+    ]
+   },
+   "properties": {
+    "adresse": "Rue de la Porte de Trivaux à l'angle de la route du Pavé Blanc",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92023:rue-de-la-porte-de-trivaux-a-l-angle-de-la-rue-d",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.249775,
+     48.788333
+    ]
+   },
+   "properties": {
+    "adresse": "Rue de la Porte de Trivaux à l'angle de la rue de Champagne",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92023:voie-d-igny-a-l-angle-de-la-rue-de-versailles",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.248464,
+     48.782692
+    ]
+   },
+   "properties": {
+    "adresse": "Voie d'Igny à l'angle de la rue de Versailles",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92023:avenue-jean-baptiste-clement-a-l-angle-de-la-rue",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.262648,
+     48.791245
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue Jean-Baptiste Clément à l'angle de la rue des Carnets",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92023:rue-de-fontenay-au-n79",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.273226,
+     48.797394
+    ]
+   },
+   "properties": {
+    "adresse": "Rue de Fontenay au n°79",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92023:avenue-jean-baptiste-clement-a-l-angle-de-la-rue-2",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.266912,
+     48.801295
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue Jean-Baptiste Clément à l'angle de la rue Chef de Ville",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92023:avenue-jean-jaures-au-n157",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.268462,
+     48.808856
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue Jean Jaurès au n°157",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92023:avenue-henri-barbusse-au-n97",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.257959,
+     48.812477
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue Henri Barbusse au n°97",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92023:avenue-marguerite-renaudin-a-l-angle-de-la-rue-l",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.274502,
+     48.808474
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue Marguerite Renaudin à l'angle de la rue Lazare Carnot",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92023:avenue-adolphe-schneider-a-l-angle-de-la-rue-de-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.250438,
+     48.807863
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue Adolphe Schneider à l'angle de la rue de Fleury",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92023:avenue-du-docteur-calmette-a-l-angle-de-la-rue-g",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.270265,
+     48.81146
+    ]
+   },
+   "properties": {
+    "adresse": "Avenue du Docteur Calmette à l'angle de la rue Gambetta",
+    "detail": "",
+    "precision": "~25 m",
+    "source_url": "https://www.clamart.fr/fr/infos-demarches-espace-public-proprete-hygiene-communale/affichage-libre"
+   }
+  }
+ ]
+}

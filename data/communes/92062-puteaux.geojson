@@ -1,0 +1,167 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "commune": "Puteaux",
+  "insee": "92062",
+  "source": "Le Maire et Vos Élus – encadré « L'affichage libre : un espace citoyen et réglementé » (Ville de Puteaux)",
+  "source_url": "https://www.puteaux.fr/municipalite/le-maire-et-vos-elus",
+  "source_date": "consulté le 2026-12-23",
+  "consulte": "2026-12-23",
+  "methode": "RLPi Paris Ouest La Défense (règlement approuvé le 8/02/2021, version 2026 sur parisouestladefense.fr, et copies annexées aux PLU de Courbevoie, Neuilly, Rueil, Puteaux, Suresnes) : le chapitre « Affichage d'opinion » indique seulement que les emplacements « sont déterminés par arrêté municipal, en application de l'article L.581-13 » et ne sont pas réglementés par le RLPi ; aucune annexe ni le rapport de présentation ne listent d'emplacements par commune. Liste trouvée sur puteaux.fr (rubrique Municipalité, section « Où retrouver nos panneaux d'affichage ? »), 9 emplacements. Pas d'arrêté L.581-13 trouvé en ligne (recherches « Puteaux affichage libre », « panneaux d'expression libre arrêté », site:puteaux.fr)."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ville:92062:5-rue-jean-jaures",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.249611,
+     48.885216
+    ]
+   },
+   "properties": {
+    "adresse": "5 rue Jean Jaurès",
+    "detail": "",
+    "precision": "~20 m",
+    "source_url": "https://www.puteaux.fr/municipalite/le-maire-et-vos-elus"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92062:46-rue-arago",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.247828,
+     48.885972
+    ]
+   },
+   "properties": {
+    "adresse": "46 rue Arago",
+    "detail": "",
+    "precision": "~20 m",
+    "source_url": "https://www.puteaux.fr/municipalite/le-maire-et-vos-elus"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92062:rond-point-de-la-liberte",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.24511,
+     48.88689
+    ]
+   },
+   "properties": {
+    "adresse": "Rond-point de la Liberté",
+    "detail": "Rond-point de la Liberté (rue de la République)",
+    "precision": "~60 m",
+    "source_url": "https://www.puteaux.fr/municipalite/le-maire-et-vos-elus"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92062:marche-chantecoq-et-contre-allee",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.2378,
+     48.88199
+    ]
+   },
+   "properties": {
+    "adresse": "Marché Chantecoq et contre-allée",
+    "detail": "Marché Chantecoq (rue Eugène Eichenberger) et contre-allée ; possiblement plusieurs faces, compté 1 emplacement",
+    "precision": "~80 m",
+    "source_url": "https://www.puteaux.fr/municipalite/le-maire-et-vos-elus"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92062:angle-des-rue-des-fontaines-et-rue-des-rosiers",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.227022,
+     48.887197
+    ]
+   },
+   "properties": {
+    "adresse": "Angle des rue des Fontaines et rue des Rosiers",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://www.puteaux.fr/municipalite/le-maire-et-vos-elus"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92062:3-rue-ampere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.234778,
+     48.875008
+    ]
+   },
+   "properties": {
+    "adresse": "3 rue Ampère",
+    "detail": "",
+    "precision": "~20 m",
+    "source_url": "https://www.puteaux.fr/municipalite/le-maire-et-vos-elus"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92062:ile-de-puteaux-sous-le-pont",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.24425,
+     48.8772
+    ]
+   },
+   "properties": {
+    "adresse": "Île de Puteaux, sous le pont",
+    "detail": "Sous le pont de Puteaux, sur l'île de Puteaux",
+    "precision": "~100 m",
+    "source_url": "https://www.puteaux.fr/municipalite/le-maire-et-vos-elus"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92062:5-rue-cartault",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.22701,
+     48.88143
+    ]
+   },
+   "properties": {
+    "adresse": "5 rue Cartault",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://www.puteaux.fr/municipalite/le-maire-et-vos-elus"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92062:rue-du-8-mai-1945",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.241188,
+     48.878483
+    ]
+   },
+   "properties": {
+    "adresse": "Rue du 8 mai 1945",
+    "detail": "Rue courte près de la place du 8 Mai 1945 ; position précise non indiquée",
+    "precision": "~100 m",
+    "source_url": "https://www.puteaux.fr/municipalite/le-maire-et-vos-elus"
+   }
+  }
+ ]
+}

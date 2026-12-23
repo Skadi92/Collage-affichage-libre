@@ -1,0 +1,31 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "commune": "Sceaux",
+  "insee": "92071",
+  "source": "Sceaux Mag n°490 – « De l'affichage sauvage à l'affichage libre » (15 colonnes Morris), p. 21",
+  "source_url": "https://archives.sceaux.fr/sites/default/files/files_d6/SM%20490%20AVRIL%202018%20web.pdf",
+  "source_date": "2018-04",
+  "consulte": "2026-12-23",
+  "methode": "LISTE TRÈS PARTIELLE. Sceaux dit avoir 15 (2018) ou 16 (2015) colonnes Morris d'affichage libre, mais aucune liste complète n'a été trouvée. Seules 2 colonnes sont nommées dans des documents officiels : (1) Ancienne mairie / entrée du jardin de la Ménagerie (photo avant/après, Sceaux Mag avril 2018) ; (2) angle av. Paul-Langevin / rue de Fontenay (ajout du guide pratique de janvier 1985 – très ancien, à vérifier sur le terrain). La liste de 1985 des 21 emplacements à double panneau (administratif + associations) n'a pas été retenue : ce sont des panneaux municipaux pour les associations scéennes, pas de l'affichage libre, et seuls les ajouts y figurent. Recherches : site:sceaux.fr affichage libre / panneaux associatifs / affichage d'opinion, arrêtés et règlements permanents, RLPi, Sceaux Mag (1985, 1996, 2015, 2018, 2025), rapports d'activité 2016/2019 (23 panneaux associatifs, sans lieux). — Seule la colonne citée en 2018 est retenue (celle de 1985 n'est pas confirmée)."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ville:92071:l-ancienne-mairie-et-l-entree-du-jardin-de-la-me",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.295923,
+     48.777372
+    ]
+   },
+   "properties": {
+    "adresse": "l'Ancienne mairie et l'entrée du jardin de la Ménagerie",
+    "detail": "colonne Morris, rue Houdan, devant l'entrée du jardin de la Ménagerie à côté de l'ancienne mairie",
+    "precision": "~40 m",
+    "source_url": "https://archives.sceaux.fr/sites/default/files/files_d6/SM%20490%20AVRIL%202018%20web.pdf"
+   }
+  }
+ ]
+}

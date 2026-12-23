@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "panneaux.geojson"
 DEPARTEMENTS = os.environ.get("DEPARTEMENTS", "92").split(",")
-DEDUP_METRES = 30          # un point OSM à moins de 30 m d'un point officiel = même panneau
+DEDUP_METRES = 50          # un point OSM à moins de 50 m d'un point open data = même panneau
 MIN_RATIO = 0.5            # refuse d'écraser si on perd plus de la moitié des panneaux
 UA = "collage-affichage-libre/1.0 (+https://collage.dev-skadi.com)"
 
@@ -201,8 +201,10 @@ def load_listes_communales():
                 "type": p.get("type", "panneau"), "taille": p.get("taille", ""),
                 "operateur": p.get("operateur", f"Ville de {meta.get('commune', '')}".strip()),
                 "verifie": p.get("verifie", ""), "osm": "",
-                "source": "mairie", "source_url": meta.get("source_url", ""),
+                "source": "mairie", "source_url": p.get("source_url") or meta.get("source_url", ""),
                 "precision": p.get("precision", ""),
+                # Un panneau à un carrefour en limite de commune reste dans la commune de la liste.
+                "insee_liste": meta.get("insee", ""),
             })
         log(f"liste communale {path.name}: {len(gj['features'])} panneaux")
     return out
@@ -233,8 +235,9 @@ def match_one_to_one(points, candidates, radius):
 
 
 def rayon_mairie(p):
-    # Rayon de fusion = incertitude de la position (bornée), au moins 30 m.
-    return min(max(precision_m(p), DEDUP_METRES), 150)
+    # Rayon de fusion = incertitude de la position, entre 60 m (écart normal entre deux
+    # géolocalisations d'une même adresse) et 150 m.
+    return min(max(precision_m(p), 60), 150)
 
 
 def merge(official, osm):
@@ -299,6 +302,9 @@ def main():
     feats, stats = [], {}
     for p in merge(official, osm):
         c = commune_of(p["lon"], p["lat"], communes)
+        forced = p.pop("insee_liste", "")
+        if forced and (not c or c["code"] != forced):
+            c = next((x for x in communes if x["code"] == forced), c)
         if not c:            # point hors des départements demandés
             continue
         props = {k: v for k, v in p.items() if k not in ("lon", "lat")}

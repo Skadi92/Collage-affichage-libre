@@ -10,7 +10,14 @@ du code de l'environnement) des Hauts-de-Seine : **https://collage.dev-skadi.com
 | [OpenStreetMap](https://www.openstreetmap.org) via Overpass | panneaux tagués `advertising=*` + `message=opinion…`, `legal_type:FR=opinions/associations`, ou « Affichage libre » dans `name`/`description`/`note` |
 | [Open data Seine Ouest](https://data.seineouest.fr/explore/dataset/mobilier-daffichage-dopinion/) | relevé officiel GPSO (Boulogne, Issy, Meudon, Chaville, Sèvres, Vanves, Ville-d'Avray, Marnes) |
 | [geo.api.gouv.fr](https://geo.api.gouv.fr) | contours des communes |
-| `data/communes/*.geojson` | listes publiées par les mairies, positionnées à la main (champ `precision`) — Saint-Cloud : [saintcloud.fr](https://www.saintcloud.fr/la-vie-municipale) |
+| `data/communes/*.geojson` | listes publiées par les mairies (page web, arrêté, plan, open data communal), positionnées à la main (champ `precision`, lien `source_url` par panneau) : Antony, Bagneux, Clamart, Clichy, Garches, Levallois-Perret, Malakoff, Puteaux, Rueil-Malmaison, Saint-Cloud, Sceaux, Vaucresson |
+
+Dédoublonnage (`merge` dans `scripts/import.py`) : open data précis > OSM > liste de mairie ;
+fusion 1 pour 1 dans un rayon égal à l'incertitude de la position (60–150 m), la position OSM
+remplaçant la position déduite ; les identifiants absorbés sont gardés en `alias` pour ne pas
+perdre les retours de terrain. Les arrêtés anciens des communes déjà couvertes par l'open data
+Seine Ouest (Meudon 2009, Chaville 2016, Sèvres 2016, Ville-d'Avray 2018, Montrouge 2012) ne
+sont pas importés : ils doublonnaient l'inventaire plus récent.
 
 Les points OSM à moins de 30 m d'un point officiel sont fusionnés.
 Pour corriger la carte, on corrige **OpenStreetMap** (par ex. avec

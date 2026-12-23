@@ -1,0 +1,218 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "commune": "Clichy",
+  "insee": "92024",
+  "source": "Ville de Clichy – Panneaux d'affichage libre et panneaux d'affichage associatif",
+  "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm",
+  "source_date": "consulté le 2026-12-23",
+  "consulte": "2026-12-23",
+  "methode": "web_search « Clichy affichage libre / panneaux d’expression libre / arrêté affichage libre » ; page officielle trouvée : 12 panneaux d’expression libre listés par adresse (repris intégralement). La même page mentionne 30 panneaux vitrés associatifs gérés par la Maison des associations (affichage par la Ville, sans liste d’adresses) : non inclus. RLP/RLPi Boucle Nord de Seine : renvoie à un arrêté municipal, pas de liste."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ville:92024:route-dasnieres-a-langle-de-la-rue-du-bac-dasnie",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.291882,
+     48.90131
+    ]
+   },
+   "properties": {
+    "adresse": "Route d’Asnières, à l’angle de la rue du Bac d’Asnières",
+    "detail": "Carrefour route d’Asnières / rue du Bac d’Asnières",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92024:rue-pierre-beregovoy-a-langle-de-la-rue-petit",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.294418,
+     48.901541
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Pierre Bérégovoy, à l’angle de la rue Petit",
+    "detail": "Carrefour rue Pierre Bérégovoy / rue Petit",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92024:rue-henri-barbusse-vers-la-gare-de-clichy-levall",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.299917,
+     48.897376
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Henri Barbusse, vers la gare de Clichy-Levallois",
+    "detail": "Extrémité ouest de la rue Henri Barbusse (côté gare), point le plus proche de la gare",
+    "precision": "~150 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92024:rue-de-neuilly-a-langle-de-la-rue-ferdinand-buis",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.300313,
+     48.901026
+    ]
+   },
+   "properties": {
+    "adresse": "Rue de Neuilly, à l’angle de la rue Ferdinand Buisson",
+    "detail": "Carrefour rue de Neuilly / rue Ferdinand Buisson",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92024:rue-gustave-eiffel-a-langle-de-la-rue-charlotte-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.295404,
+     48.904239
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Gustave Eiffel, à l’angle de la rue Charlotte Perriand",
+    "detail": "Carrefour rue Gustave Eiffel / rue Charlotte Perriand",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92024:rue-martre-a-langle-de-la-rue-leon-blum-et-de-la",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.30118,
+     48.90796
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Martre, à l’angle de la rue Léon Blum et de la rue du Maréchal de Lattre de Tassigny",
+    "detail": "Entre les carrefours Martre/Léon Blum et Martre/de Lattre de Tassigny (~90 m d’écart)",
+    "precision": "~60 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92024:rue-du-landy-a-langle-de-la-rue-gaston-paymal",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.306586,
+     48.905554
+    ]
+   },
+   "properties": {
+    "adresse": "Rue du Landy, à l’angle de la rue Gaston Paymal",
+    "detail": "Carrefour rue du Landy / rue Gaston Paymal",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92024:allees-de-leurope-a-langle-du-quai-eric-tabarly",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.306114,
+     48.910796
+    ]
+   },
+   "properties": {
+    "adresse": "Allées de l’Europe, à l’angle du Quai Éric Tabarly",
+    "detail": "Débouché des Allées de l’Europe sur le quai Éric Tabarly",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92024:boulevard-du-general-leclerc-a-langle-de-la-rue-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.31803,
+     48.899959
+    ]
+   },
+   "properties": {
+    "adresse": "Boulevard du Général Leclerc, à l’angle de la rue Auboin",
+    "detail": "Carrefour bd du Général Leclerc / rue Auboin",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92024:rue-du-general-roguet-a-langle-de-la-rue-villene",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.312948,
+     48.906123
+    ]
+   },
+   "properties": {
+    "adresse": "Rue du Général Roguet, à l’angle de la rue Villeneuve",
+    "detail": "Carrefour rue du Général Roguet / rue Villeneuve",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92024:boulevard-victor-hugo-a-langle-de-la-rue-curton",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.312784,
+     48.898869
+    ]
+   },
+   "properties": {
+    "adresse": "Boulevard Victor Hugo, à l’angle de la rue Curton",
+    "detail": "Carrefour bd Victor Hugo / rue Curton",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92024:rue-villeneuve-vers-saint-ouen",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.317963,
+     48.907893
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Villeneuve, vers Saint-Ouen",
+    "detail": "Extrémité est de la rue Villeneuve (côté Saint-Ouen)",
+    "precision": "~150 m",
+    "source_url": "https://www.ville-clichy.fr/645-panneaux-d-affichage-libre.htm"
+   }
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "commune": "Bagneux",
+  "insee": "92007",
+  "source": "Soutien aux associations – Panneaux associatifs (Ville de Bagneux)",
+  "source_url": "https://www.bagneux92.fr/155/que-faire-a-bagneux/associations/soutien-aux-associations.htm",
+  "source_date": "",
+  "consulte": "2026-12-23",
+  "methode": "La page « Soutien aux associations » indique « 23 panneaux d'affichage sont à l'entière disposition des associations » et renvoie à un plan PDF (image, sans liste textuelle ni adresses). 18 points « Panneaux associations » sont visibles sur ce plan (18 et non 23 : soit certains points sont confondus, soit le plan est incomplet). Positions obtenues par géoréférencement du plan (précision ~75 m) : à vérifier sur le terrain avant publication. Pas d'arrêté L581-13 trouvé (recherches : « Bagneux affichage libre », « panneaux d'expression libre », site:bagneux92.fr, actes dématérialisés)."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n1-point-du-plan-officiel-s",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.315403,
+     48.805526
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Rue de Turin",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n2-point-du-plan-officiel-s",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.317011,
+     48.804925
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Place Claude Debussy",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n3-point-du-plan-officiel-s",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.310833,
+     48.802105
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Avenue Henri Ravera",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n4-point-du-plan-officiel-s",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.316923,
+     48.800726
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Rue Gabriel Cosson",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n5-point-du-plan-officiel-s",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.31609,
+     48.799661
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Rue Jean Longuet",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n6-point-du-plan-officiel-s",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.317807,
+     48.799145
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Avenue Louis Pasteur",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n7-point-du-plan-officiel-s",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.304719,
+     48.798289
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Villa des Olivettes",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n8-point-du-plan-officiel-s",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.319288,
+     48.797591
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Rue Charles Michels",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n9-point-du-plan-officiel-s",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.295892,
+     48.797268
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : La Coulée Verte",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n10-point-du-plan-officiel-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.319174,
+     48.796239
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Avenue Albert Petit",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n11-point-du-plan-officiel-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.30341,
+     48.795844
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Allée des Acacias",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n12-point-du-plan-officiel-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.311586,
+     48.795315
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Avenue Albert Petit",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n13-point-du-plan-officiel-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.302437,
+     48.795191
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Allée Paul Langevin",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n14-point-du-plan-officiel-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.311919,
+     48.793877
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Rue des Blains",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n15-point-du-plan-officiel-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.315155,
+     48.792632
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Allée Mirabeau",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n16-point-du-plan-officiel-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.302308,
+     48.79105
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Sentier des Brugnauts",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n17-point-du-plan-officiel-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.308055,
+     48.788576
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Rue des Pichets",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92007:panneau-associations-n18-point-du-plan-officiel-",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.304301,
+     48.786463
+    ]
+   },
+   "properties": {
+    "adresse": "Près de : Rue du Général Sarrail",
+    "detail": "position lue sur le plan de la mairie (pas d'adresse officielle)",
+    "precision": "~75 m",
+    "source_url": "https://www.bagneux92.fr/Statics/que_faire_a_bagneux/Associations/soutien_associations/Plan_Panneaux_associatifs_2026-3.pdf"
+   }
+  }
+ ]
+}

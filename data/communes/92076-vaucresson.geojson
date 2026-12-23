@@ -1,0 +1,116 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "commune": "Vaucresson",
+  "insee": "92076",
+  "source": "Ville de Vaucresson – Affichage libre (six panneaux d'affichage d'expression libre)",
+  "source_url": "https://vaucresson.fr/mon-cadre-de-vie/voirie/affichage-libre/",
+  "source_date": "consulté 2026-12-23",
+  "consulte": "2026-12-23",
+  "methode": "Page mairie vaucresson.fr/mon-cadre-de-vie/voirie/affichage-libre + arrêté 2025-341 (art. 1 : 6 panneaux), listes identiques. RLPi POLD non nécessaire."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ville:92076:allee-du-college-face-au-gymnase-yves-du-manoir",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.14995,
+     48.8337
+    ]
+   },
+   "properties": {
+    "adresse": "Allée du Collège – face au gymnase Yves-du-Manoir",
+    "detail": "Allée du Collège, en face du gymnase",
+    "precision": "~60 m",
+    "source_url": "https://vaucresson.fr/mon-cadre-de-vie/voirie/affichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92076:place-du-souvenir-francais-angle-sente-de-la-sei",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.164609,
+     48.840431
+    ]
+   },
+   "properties": {
+    "adresse": "Place du Souvenir Français – angle sente de la Seigneurie – rue de Cazes",
+    "detail": "Angle sente de la Seigneurie / rue de Cazes",
+    "precision": "~40 m",
+    "source_url": "https://vaucresson.fr/mon-cadre-de-vie/voirie/affichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92076:rond-point-du-stade-francais-129-avenue-de-la-ce",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.158978,
+     48.846562
+    ]
+   },
+   "properties": {
+    "adresse": "Rond-point du Stade Français – 129 avenue de la Celle Saint-Cloud",
+    "detail": "129 av. de la Celle-Saint-Cloud",
+    "precision": "~25 m",
+    "source_url": "https://vaucresson.fr/mon-cadre-de-vie/voirie/affichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92076:41-43-rue-du-professeur-victor-pauchet-face-a-la",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.170417,
+     48.847859
+    ]
+   },
+   "properties": {
+    "adresse": "41/43 rue du Professeur Victor Pauchet – face à la forêt domaniale de la Malmaison",
+    "detail": "Entre les n° 41 et 43",
+    "precision": "~120 m",
+    "source_url": "https://vaucresson.fr/mon-cadre-de-vie/voirie/affichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92076:impasse-du-lavoir-square-de-la-croix-blanche",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1568,
+     48.8384
+    ]
+   },
+   "properties": {
+    "adresse": "Impasse du Lavoir – square de la Croix Blanche",
+    "detail": "Entre l'impasse du Lavoir et le square",
+    "precision": "~50 m",
+    "source_url": "https://vaucresson.fr/mon-cadre-de-vie/voirie/affichage-libre/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92076:passage-souterrain-de-la-gare-rue-emile-testu-co",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.15255,
+     48.8374
+    ]
+   },
+   "properties": {
+    "adresse": "Passage souterrain de la Gare – rue Emile Testu (côté pair)",
+    "detail": "Débouché du passage souterrain côté rue Émile Testu",
+    "precision": "~30 m",
+    "source_url": "https://vaucresson.fr/mon-cadre-de-vie/voirie/affichage-libre/"
+   }
+  }
+ ]
+}

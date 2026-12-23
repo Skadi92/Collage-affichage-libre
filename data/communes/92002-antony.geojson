@@ -1,0 +1,507 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "commune": "Antony",
+  "insee": "92002",
+  "source": "Arrêté du Maire d'Antony – Organisation de l'affichage administratif, socio-culturel, d'opinion et associatif sur le territoire de la commune (+ annexe : liste des emplacements)",
+  "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b",
+  "source_date": "2023-01-19",
+  "consulte": "2026-12-23",
+  "methode": "Arrêté municipal du 19/01/2023 (remplace celui du 20/09/2019) publié sur le portail des affichages légaux de la ville : 30 panneaux (63,75 m²) « destinés à l'affichage d'opinion et associatif, dit affichage libre ». PDF scanné sans couche texte : annexe lue visuellement ; seules les 30 lignes cochées dans la colonne « associatif ou d'opinion (panneau) » ont été retenues (les 17 autres sites n'ont que des vitrines municipales). Aucun arrêté plus récent trouvé (web_search ville-antony.fr / affichages-legaux). Le Guide Antony 2021 annonçait 33 panneaux (chiffre antérieur à l'arrêté de 2023). Géolocalisation : carrefours et équipements via OSM (Overpass), BAN pour la rue Julien Perin."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-saint-exupery-parking-face-supermarche",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.316298,
+     48.769485
+    ]
+   },
+   "properties": {
+    "adresse": "av. Saint-Exupéry (parking face supermarché)",
+    "detail": "parking face au supermarché (Auchan)",
+    "precision": "~60 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-du-parc-de-sceaux-av-de-guyenne",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.308024,
+     48.764203
+    ]
+   },
+   "properties": {
+    "adresse": "av. du parc de Sceaux / av. de Guyenne",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-du-docteur-tenine-av-paul-valery",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.312559,
+     48.763035
+    ]
+   },
+   "properties": {
+    "adresse": "av. du docteur Ténine / av. Paul Valéry",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-paul-bourget-av-aristide-briand",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.307033,
+     48.758584
+    ]
+   },
+   "properties": {
+    "adresse": "rue Paul Bourget / av. Aristide Briand",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:bd-pierre-brossolette-face-rer-antony",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.300794,
+     48.754971
+    ]
+   },
+   "properties": {
+    "adresse": "bd Pierre Brossolette (face RER Antony)",
+    "detail": "face à la gare RER B Antony",
+    "precision": "~50 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-du-bois-de-verrieres-rue-julien-perrin",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.28636,
+     48.755545
+    ]
+   },
+   "properties": {
+    "adresse": "av. du bois de Verrières / rue Julien Perrin",
+    "detail": "",
+    "precision": "~100 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-du-bois-de-verrieres-face-rue-marcel-maillard",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.280856,
+     48.756739
+    ]
+   },
+   "properties": {
+    "adresse": "av. du bois de Verrières (face rue Marcel Maillard)",
+    "detail": "face au débouché de la rue Marcel Maillard",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-saint-gervais-allee-d-arz",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.279289,
+     48.75766
+    ]
+   },
+   "properties": {
+    "adresse": "rue Saint-Gervais / allée d'Arz",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-des-sources-rue-roger-salengro",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.292983,
+     48.749874
+    ]
+   },
+   "properties": {
+    "adresse": "rue des Sources / rue Roger Salengro",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-prosper-legoute-rue-de-l-abreuvoir",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.29476,
+     48.748314
+    ]
+   },
+   "properties": {
+    "adresse": "rue Prosper Legouté / rue de l'Abreuvoir",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:espace-vasarely-face-rue-celine",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.300613,
+     48.750182
+    ]
+   },
+   "properties": {
+    "adresse": "espace Vasarely (face rue Céline)",
+    "detail": "Espace Vasarely, côté rue Céline",
+    "precision": "~50 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-jean-monnet-ecole-paul-bert",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.295935,
+     48.745921
+    ]
+   },
+   "properties": {
+    "adresse": "av. Jean Monnet (école Paul Bert)",
+    "detail": "près de l'école Paul Bert",
+    "precision": "~60 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-francois-mole-stade",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.28426,
+     48.746088
+    ]
+   },
+   "properties": {
+    "adresse": "rue François Molé (stade)",
+    "detail": "près du stade (Georges Suant)",
+    "precision": "~100 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-adolphe-pajeaud-villa-yvonne",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.290459,
+     48.743932
+    ]
+   },
+   "properties": {
+    "adresse": "rue Adolphe Pajeaud / villa Yvonne",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-adolphe-pajeaud-ecole-val-de-bievre",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.279511,
+     48.74015
+    ]
+   },
+   "properties": {
+    "adresse": "rue Adolphe Pajeaud (école Val de Bièvre)",
+    "detail": "près de l'école Val de Bièvre",
+    "precision": "~60 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:bd-des-pyrenees-ecole-noyer-dore",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.279639,
+     48.735684
+    ]
+   },
+   "properties": {
+    "adresse": "bd des Pyrénées (école Noyer Doré)",
+    "detail": "près de l'école du Noyer Doré",
+    "precision": "~60 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-robert-scherrer-pres-allee-m-luther-king",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.286786,
+     48.737411
+    ]
+   },
+   "properties": {
+    "adresse": "rue Robert Scherrer (près allée M. Luther King)",
+    "detail": "près de l'allée Martin Luther King",
+    "precision": "~40 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-de-la-fontaine-mouton-rue-de-la-mediterranee",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.290511,
+     48.738357
+    ]
+   },
+   "properties": {
+    "adresse": "av. de la Fontaine Mouton / rue de la Méditerranée",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-du-president-kennedy-chemin-potier",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.295482,
+     48.737616
+    ]
+   },
+   "properties": {
+    "adresse": "av. du Président Kennedy / chemin Potier",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-leon-harmel-centre-andre-malraux",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.310678,
+     48.73565
+    ]
+   },
+   "properties": {
+    "adresse": "av. Léon Harmel (centre André Malraux)",
+    "detail": "près du centre André Malraux",
+    "precision": "~60 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-leon-jouhaux-rue-de-bellevue",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.302392,
+     48.736178
+    ]
+   },
+   "properties": {
+    "adresse": "av. Léon Jouhaux / rue de Bellevue",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-de-la-division-leclerc-rue-des-rabats",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.301752,
+     48.737086
+    ]
+   },
+   "properties": {
+    "adresse": "av. de la division Leclerc / rue des Rabats",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-des-rabats-impasse-des-hirondelles",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.304959,
+     48.738751
+    ]
+   },
+   "properties": {
+    "adresse": "rue des Rabats / impasse des Hirondelles",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-de-la-mutualite-rue-du-jour",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.304218,
+     48.740645
+    ]
+   },
+   "properties": {
+    "adresse": "rue de la Mutualité / rue du Jour",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-des-rabats-face-allee-beauregard",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.306704,
+     48.740627
+    ]
+   },
+   "properties": {
+    "adresse": "rue des Rabats (face allée Beauregard)",
+    "detail": "face à l'allée Beauregard",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-des-freres-lumiere-rue-de-l-aubepine",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.312147,
+     48.740663
+    ]
+   },
+   "properties": {
+    "adresse": "rue des frères Lumière / rue de l'Aubépine",
+    "detail": "",
+    "precision": "~40 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-des-rabats-rue-massenet",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.311609,
+     48.743667
+    ]
+   },
+   "properties": {
+    "adresse": "rue des Rabats / rue Massenet",
+    "detail": "",
+    "precision": "~30 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:rue-maurice-utrillo",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.315288,
+     48.746444
+    ]
+   },
+   "properties": {
+    "adresse": "rue Maurice Utrillo",
+    "detail": "",
+    "precision": "~100 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92002:av-lavoisier-face-au-lycee-descartes",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.312998,
+     48.748544
+    ]
+   },
+   "properties": {
+    "adresse": "av. Lavoisier (face au lycée Descartes)",
+    "detail": "face au lycée Descartes",
+    "precision": "~50 m",
+    "source_url": "https://affichages-legaux.ville-antony.fr/pardiffusion/dematii-web/download/dfecc686-8d4c-4b3f-97a6-4d990408cd3b"
+   }
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "commune": "Levallois-Perret",
+  "insee": "92044",
+  "source": "Ville de Levallois – Acte n°058 : plan « Implantation des panneaux d’affichage administratif et d’affichage libre » (annexe du contrat de concession mobilier urbain ; tableau « Mobiliers affichages libres – Double face – TOTAL = 5 »)",
+  "source_url": "https://www.ville-levallois.fr/webdelibplus/jsp/openfile.jsp?datePub=18%2F04%2F2023&dateRetLega=18%2F04%2F2023&name=Acte%20n%C2%B0%20058&pdf=s2SBCjrzlNCiNktP8p9Vd%2BG7e9ZMZ4L4ujevSMwk4tjynbjeqzMMer2%2BMR7Cy%2BysrQLiX8DzJtmYINYYMk4ysSTHa5jOio1RAzdl8C5ruDerKRWJTlrotVXPOGir4KOFOTdd7GQXgvkp2S1Ar1co1wcNgy5SGEji",
+  "source_date": "mise à jour novembre 2021 ; publié le 18/04/2023",
+  "consulte": "2026-12-23",
+  "methode": "web_search « Levallois affichage libre / panneaux d’expression libre / arrêté affichage libre / affichage d’opinion », site:ville-levallois.fr ; RLPi POLD (règlement + rapport) : renvoie à un arrêté municipal (art. L581-13), aucun emplacement listé. data.gouv.fr (org. Ville de Levallois, 77 jeux) : rien sur l’affichage. Liste trouvée dans le webdelib municipal : plan A1 annexé au contrat de concession de mobilier urbain, encadré « Mobiliers affichages libres – double face – total 5 » (transcrit depuis le PDF image). Arrêté municipal fixant les emplacements non trouvé en ligne. Les panneaux sont double face = 1 entrée chacun. NB : le contrat prévoit le remplacement du mobilier (5 → 5), positions possiblement ajustées depuis 2023."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ville:92044:54-avenue-de-la-porte-de-villiers",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.283995,
+     48.886272
+    ]
+   },
+   "properties": {
+    "adresse": "54, Avenue de la Porte de Villiers",
+    "detail": "Mobilier d’affichage libre double face (recto/verso)",
+    "precision": "~20 m",
+    "source_url": "https://www.ville-levallois.fr/webdelibplus/jsp/openfile.jsp?datePub=18%2F04%2F2023&dateRetLega=18%2F04%2F2023&name=Acte%20n%C2%B0%20058&pdf=s2SBCjrzlNCiNktP8p9Vd%2BG7e9ZMZ4L4ujevSMwk4tjynbjeqzMMer2%2BMR7Cy%2BysrQLiX8DzJtmYINYYMk4ysSTHa5jOio1RAzdl8C5ruDerKRWJTlrotVXPOGir4KOFOTdd7GQXgvkp2S1Ar1co1wcNgy5SGEji"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92044:174-rue-victor-hugo",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.293067,
+     48.899843
+    ]
+   },
+   "properties": {
+    "adresse": "174, rue Victor Hugo",
+    "detail": "Mobilier d’affichage libre double face (recto/verso)",
+    "precision": "~20 m",
+    "source_url": "https://www.ville-levallois.fr/webdelibplus/jsp/openfile.jsp?datePub=18%2F04%2F2023&dateRetLega=18%2F04%2F2023&name=Acte%20n%C2%B0%20058&pdf=s2SBCjrzlNCiNktP8p9Vd%2BG7e9ZMZ4L4ujevSMwk4tjynbjeqzMMer2%2BMR7Cy%2BysrQLiX8DzJtmYINYYMk4ysSTHa5jOio1RAzdl8C5ruDerKRWJTlrotVXPOGir4KOFOTdd7GQXgvkp2S1Ar1co1wcNgy5SGEji"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92044:ile-de-la-jatte-entre-le-parking-public-et-l-all",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.272117,
+     48.897793
+    ]
+   },
+   "properties": {
+    "adresse": "Ile de la Jatte - entre le parking public et l'allée Claude Monet",
+    "detail": "Île de la Jatte (partie Levallois), entre le parking (OSM way 142912426) et l’allée Claude Monet",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-levallois.fr/webdelibplus/jsp/openfile.jsp?datePub=18%2F04%2F2023&dateRetLega=18%2F04%2F2023&name=Acte%20n%C2%B0%20058&pdf=s2SBCjrzlNCiNktP8p9Vd%2BG7e9ZMZ4L4ujevSMwk4tjynbjeqzMMer2%2BMR7Cy%2BysrQLiX8DzJtmYINYYMk4ysSTHa5jOio1RAzdl8C5ruDerKRWJTlrotVXPOGir4KOFOTdd7GQXgvkp2S1Ar1co1wcNgy5SGEji"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92044:rue-thierry-le-luron-angle-rue-clement-bayard",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.281267,
+     48.897697
+    ]
+   },
+   "properties": {
+    "adresse": "rue Thierry Le Luron angle rue Clément Bayard",
+    "detail": "Carrefour rue Thierry Le Luron / rue Clément Bayard",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-levallois.fr/webdelibplus/jsp/openfile.jsp?datePub=18%2F04%2F2023&dateRetLega=18%2F04%2F2023&name=Acte%20n%C2%B0%20058&pdf=s2SBCjrzlNCiNktP8p9Vd%2BG7e9ZMZ4L4ujevSMwk4tjynbjeqzMMer2%2BMR7Cy%2BysrQLiX8DzJtmYINYYMk4ysSTHa5jOio1RAzdl8C5ruDerKRWJTlrotVXPOGir4KOFOTdd7GQXgvkp2S1Ar1co1wcNgy5SGEji"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92044:rue-pablo-neruda-devant-l-entree-du-complexe-spo",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.301255,
+     48.89331
+    ]
+   },
+   "properties": {
+    "adresse": "rue Pablo Neruda - devant l'entrée du complexe sportif Louison Bobet",
+    "detail": "Rue Pablo Néruda, face au complexe sportif (~17 rue Pablo Néruda)",
+    "precision": "~50 m",
+    "source_url": "https://www.ville-levallois.fr/webdelibplus/jsp/openfile.jsp?datePub=18%2F04%2F2023&dateRetLega=18%2F04%2F2023&name=Acte%20n%C2%B0%20058&pdf=s2SBCjrzlNCiNktP8p9Vd%2BG7e9ZMZ4L4ujevSMwk4tjynbjeqzMMer2%2BMR7Cy%2BysrQLiX8DzJtmYINYYMk4ysSTHa5jOio1RAzdl8C5ruDerKRWJTlrotVXPOGir4KOFOTdd7GQXgvkp2S1Ar1co1wcNgy5SGEji"
+   }
+  }
+ ]
+}

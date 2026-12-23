@@ -1,0 +1,456 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "commune": "Rueil-Malmaison",
+  "insee": "92063",
+  "source": "Panneaux d'affichage – jeu de données publié par la Ville de Rueil-Malmaison (Open Data Hauts-de-Seine, Licence Ouverte), 152 enregistrements",
+  "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/",
+  "source_date": "2026-06-26",
+  "consulte": "2026-12-23",
+  "methode": "RLPi Paris Ouest La Défense (règlement approuvé le 8/02/2021, version 2026 sur parisouestladefense.fr, et copies annexées aux PLU de Courbevoie, Neuilly, Rueil, Puteaux, Suresnes) : le chapitre « Affichage d'opinion » indique seulement que les emplacements « sont déterminés par arrêté municipal, en application de l'article L.581-13 » et ne sont pas réglementés par le RLPi ; aucune annexe ni le rapport de présentation ne listent d'emplacements par commune. villederueil.fr (page « Je suis une association » : mentionne seulement l'« affichage associatif »), recherches « Rueil affichage libre / expression libre / arrêté » sans arrêté en ligne. Source retenue : jeu de données open data publié par la Ville (type_affichage = Informations Opinions / Associations / Culturelles / Municipales). Seuls les 26 points « Informations Opinions » sont retenus ; chacun a une face « Informations Associations » et une « Informations Culturelles » à moins de 5 m (même mobilier multi-faces) : compté 1 emplacement par site. Les faces « Associations » sont probablement gérées par la mairie (affichage fait par le service Vie associative) : à confirmer avant de les présenter comme affichage libre."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-57",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.164964,
+     48.861539
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 78 Avenue de Versailles",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-87",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.177364,
+     48.860491
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 91 Avenue de la Châtaigneraie",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-91",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.187752,
+     48.862257
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 27 Rue des Dix Huit Arpents",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-93",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.185738,
+     48.868007
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 10 Avenue de Buzenval",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-96",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.180548,
+     48.866928
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 63 Rue Jean Bourguignon",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-97",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.20319,
+     48.870945
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 43 Rue Gallieni",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-99",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.201076,
+     48.875976
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 1 Rue Gallieni",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-101",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.176911,
+     48.871908
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 25 Rue Charles Floquet",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-107",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.189714,
+     48.879945
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 15 Rue Liénard",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-111",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.179459,
+     48.880747
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 9 Avenue Albert 1er",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-114",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.184312,
+     48.884935
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 13 Rue Victor Schoelcher",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-115",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.181135,
+     48.886316
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 50 Rue Martignon",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-119",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.173292,
+     48.882536
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 15 Rue Adrien Cramail",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-121",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.169563,
+     48.885452
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 17 Boulevard des Côteaux",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-124",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.162085,
+     48.881221
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 32 Boulevard Belle Rive",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-125",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.16349,
+     48.876098
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 11 Boulevard Marcel Pourtout",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-128",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.189689,
+     48.85724
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 4 Rue du Marquis de Coriolis",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-130",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.168097,
+     48.866432
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 2 Rue des Châtaigniers",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-131",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.177255,
+     48.86656
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 93 Route de l'Empereur",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-155",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.177941,
+     48.878226
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 2 Place Jean Jaurès",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-537",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.167976,
+     48.874736
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 268 Avenue Napoléon Bonaparte",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-540",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.17525,
+     48.886375
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 62 Avenue Victor Hugo",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-543",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.175744,
+     48.888538
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 30 Rue Pèreire",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-546",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.179825,
+     48.885297
+    ]
+   },
+   "properties": {
+    "adresse": "Rue Martignon",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-549",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.200452,
+     48.866708
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 150 Avenue du Dix Huit Juin 1940",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ville:92063:informations-opinions-objectid-551",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.161478,
+     48.871902
+    ]
+   },
+   "properties": {
+    "adresse": "Vers le 298 Avenue Napoléon Bonaparte",
+    "detail": "face opinion (face associations au même endroit)",
+    "precision": "",
+    "source_url": "https://opendata.hauts-de-seine.fr/explore/dataset/fr-219200631-panneaux-daffichage/"
+   }
+  }
+ ]
+}
